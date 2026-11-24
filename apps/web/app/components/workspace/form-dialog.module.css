@@ -1,0 +1,414 @@
+/* The modal form shared by the node, edge, boundary, cluster, document, snapshot and code modals
+   (form-dialog.tsx), the question before a changed draft is discarded, and the fields inside the
+   form, chip inputs included. The box is the delete confirmation's, wider for the fields and as
+   large as the window allows for the code modal. */
+.dialog {
+  /* Preflight's margin reset would pin the modal to the top-left corner. */
+  margin: auto;
+  width: min(36rem, calc(100vw - 2rem));
+  /* In place of the browser's own limits for a modal, 100% - 6px - 2em, which on a narrow or short
+     window would leave more than the 1rem margin. */
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgb(41 37 36 / 0.2);
+}
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.dialog::backdrop {
+  background: rgb(41 37 36 / 0.32);
+}
+/* The code modal's box: as wide and as tall as the same margin allows. */
+.dialog.wide {
+  width: min(64rem, calc(100vw - 2rem));
+  height: calc(100dvh - 2rem);
+}
+/* The question over the modal: the delete confirmation's box at its width. */
+.question {
+  margin: auto;
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgb(41 37 36 / 0.2);
+}
+.question::backdrop {
+  background: rgb(41 37 36 / 0.32);
+}
+.question h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.question p {
+  margin: 0 0 1.25rem;
+  color: var(--ink-secondary);
+}
+.question-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.form {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 1.25rem 1.5rem 0.75rem;
+}
+.head h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+/* A button at the title's right: the document modal's way to the code modal, and the code modal's
+   "Copy rules for AI". It keeps the head as tall as the title, and its label lines up with the
+   dialog's right padding. */
+.head-action {
+  margin-block: -0.375rem;
+  margin-right: -0.5rem;
+}
+.head-action svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The fields scroll between the title and the buttons when the window is short. */
+.body {
+  container-type: inline-size;
+  display: grid;
+  flex: 1 1 auto;
+  align-content: start;
+  gap: 1rem;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.25rem 1.5rem 1.25rem;
+}
+/* A wide dialog's body does not scroll: its first child takes the height the others leave, and
+   scrolls inside. */
+.wide .body {
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+  overflow: hidden;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+}
+.failure {
+  flex: 1;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.375rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.label {
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+/* A legend is not a grid item, so the field's gap does not reach it. */
+.legend {
+  margin-bottom: 0.375rem;
+}
+.input,
+.select {
+  width: 100%;
+  min-height: 36px;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.375rem;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.input:focus-visible,
+.select:focus-visible {
+  outline-offset: 1px;
+}
+.input[aria-invalid="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+}
+.hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+/* Errors and warnings: the design tokens have no danger color, so an error is bold ink with the
+   warning glyph and a thicker border on its control. */
+.problems {
+  display: grid;
+  gap: 0.25rem;
+}
+.error,
+.warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.error {
+  color: var(--ink);
+  font-weight: 600;
+}
+.warning {
+  color: var(--ink-secondary);
+}
+.notice {
+  flex: none;
+  margin-top: 0.2em;
+  color: var(--ink);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Two fields side by side in equal columns, stacked when the dialog is narrow: the node modal's
+   kind and platform, as the panel shows them on one line, and the document modal's environment and
+   point in time. */
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@container (width < 30rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The edge modal's ends, under the title: each node's kind glyph and name, as the peek shows them. */
+.ends {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.end {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* One of two, like the dock's mode switch. */
+.segmented {
+  display: flex;
+  gap: 2px;
+  min-height: 36px;
+  padding: 2px;
+  border-radius: 0.5rem;
+  background: var(--surface-canvas);
+}
+.segment {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  color: var(--ink-secondary);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.segment input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.segment:has(input:checked) {
+  border-color: var(--border-strong);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-weight: 600;
+}
+.segment:has(input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+/* The boundary and cluster modal's color: one of the palette's, chosen like a kind, each with its
+   swatch and its name. The row wraps when the dialog is narrow. */
+.colors {
+  flex-wrap: wrap;
+}
+.colors .segment {
+  flex: 1 0 auto;
+  gap: 0.375rem;
+  min-height: 32px;
+  padding: 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+/* A color outside the palette: an empty swatch. */
+.swatch-unknown {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 1px dashed var(--ink-secondary);
+  border-radius: 2px;
+}
+/* A value the form shows but does not change, at a control's height. */
+.static {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.9375rem;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.check input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--ink);
+}
+.check-text {
+  display: grid;
+}
+
+/* A read-only value with the button that turns it into an input, like the node id. */
+.value-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 36px;
+}
+.value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Chips, each with a remove button, then a borderless input. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 36px;
+  padding: 0.25rem 0.375rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.375rem;
+}
+.chips:has(.chip-input:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  min-width: 0;
+  padding: 0 0.125rem 0 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-canvas);
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  overflow-wrap: anywhere;
+}
+/* Event names are square and mono, like the events in the peek and the panel. */
+.chip-mono {
+  border-radius: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.chip-remove {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+.chip-remove:hover {
+  background: var(--border-hairline);
+  color: var(--ink);
+}
+.chip-remove svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.chip-input {
+  flex: 1;
+  min-width: 8rem;
+  min-height: 26px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+/* The chips' box draws the ring. */
+.chip-input:focus-visible {
+  outline: none;
+}

@@ -1,0 +1,26 @@
+/* Samples page: the import button under the selected sample, or on the bar when stacked, and its
+   failure notice. The layout is the workspace's (workspace-frame.module.css). */
+.import {
+  display: grid;
+  gap: 0.375rem;
+}
+.import-button {
+  justify-content: center;
+  width: 100%;
+}
+.import-failed {
+  /* Wraps within the button's width: on the stacked layout's bar the action is only as wide as
+     the button. */
+  contain: inline-size;
+  margin: 0;
+  padding-inline: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+/* Copying needs scripts; the static page without them only reads. The wrapper is hidden rather
+   than the button, whose display the button module owns. */
+@media (scripting: none) {
+  .import {
+    display: none;
+  }
+}

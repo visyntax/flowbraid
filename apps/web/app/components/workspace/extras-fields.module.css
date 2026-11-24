@@ -1,0 +1,164 @@
+/* The notes, snippet, link and metadata fields of the node, edge and document modals
+   (extras-fields.tsx). Rules that override a form-dialog.module.css class use two classes, so
+   stylesheet order does not decide. */
+
+/* The sections fold: each is a row between hairlines that opens its section below it. */
+.folds {
+  /* A grid item of the fields, like each field: without a zero minimum width, a summary's one
+     long line would set the column's width and the fields would scroll sideways. */
+  min-width: 0;
+  border-top: 1px solid var(--border-hairline);
+}
+.fold {
+  border-bottom: 1px solid var(--border-hairline);
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 0.375rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.toggle:hover {
+  background: var(--surface-canvas);
+}
+/* Inside the row, so the ring covers neither the hairlines nor the neighbouring rows. */
+.toggle:focus-visible {
+  outline-offset: -2px;
+}
+.chevron {
+  flex: none;
+  fill: none;
+  stroke: var(--ink-secondary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.toggle[aria-expanded="true"] .chevron {
+  transform: rotate(90deg);
+}
+.glyph {
+  display: inline-flex;
+  flex: none;
+  width: 14px;
+}
+.label {
+  flex: none;
+  width: 6.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.summary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.panel:not([hidden]) {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.25rem 0 1rem;
+}
+
+.textarea.textarea {
+  display: block;
+  min-height: 0;
+  line-height: 1.5;
+  resize: vertical;
+}
+/* Code keeps its lines: it scrolls sideways instead of wrapping. */
+.textarea.code {
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  white-space: pre;
+  overflow-wrap: normal;
+  tab-size: 2;
+}
+/* JSON wraps, so long strings stay readable without scrolling. */
+.textarea.json {
+  font-size: 0.8125rem;
+  white-space: pre-wrap;
+  tab-size: 2;
+}
+
+.items {
+  display: grid;
+  gap: 1rem;
+}
+/* Positioned, so its hidden legend stays inside the scrolling fields: otherwise the legend's box
+   belongs to the dialog and the whole dialog scrolls too. */
+.item {
+  position: relative;
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+/* Title wide, language narrow, then the item's remove button. */
+.snippet-row {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) auto;
+  gap: 0.5rem;
+}
+/* The title with the remove button, and the address under them at the code's width. */
+.link-row {
+  display: grid;
+  grid-template-areas:
+    "title remove"
+    "url url";
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+}
+.link-title {
+  grid-area: title;
+}
+.link-url {
+  grid-area: url;
+}
+.link-remove {
+  grid-area: remove;
+}
+
+/* A quiet square at a control's height, like the trash button in the document list. */
+.remove {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: none;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+.remove:hover {
+  background: var(--surface-canvas);
+  color: var(--ink);
+}
+.remove svg,
+.plus {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.add.add {
+  justify-self: start;
+  gap: 0.375rem;
+}

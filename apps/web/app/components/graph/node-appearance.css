@@ -1,0 +1,216 @@
+/* Nodes: kind by shape and glyph, platform in mono, external by tag.
+   Applications are the heaviest cards (thicker outline, larger name); channels and data stores
+   are smaller and lighter, with thick accent borders or a cylinder's ends as their shape cue. */
+.flow-node {
+  position: relative;
+  /* Matches the NODE_WIDTH layout estimate in canvas-model.ts. */
+  width: var(--flow-node-width, 224px);
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--ink-secondary);
+  border-radius: 0.5rem;
+  background: var(--surface-raised);
+}
+.flow-node--topic,
+.flow-node--queue,
+.flow-node--store {
+  width: var(--flow-node-width, 200px);
+  padding: 0.625rem 0.75rem;
+  border-width: 1px;
+  border-color: var(--border-strong);
+}
+.flow-node--topic {
+  border-radius: 1rem;
+  border-block-width: 4px;
+}
+.flow-node--queue {
+  border-radius: 0.75rem;
+  border-inline-width: 4px;
+}
+/* A data store is a cylinder: its top and bottom curve across the whole card, and its lid (::after,
+   whose back half is the card's own top edge) closes the top into a shaded ellipse. The padding
+   keeps the text below the lid and above the bottom's curve. The lid's rim follows the card's
+   border color and style, so the marks of a comparison draw it too. */
+.flow-node--store {
+  --store-lid: 0.75rem;
+  padding-top: calc(var(--store-lid) * 2 + 0.25rem);
+  padding-bottom: calc(var(--store-lid) + 0.25rem);
+  border-radius: 50% / var(--store-lid);
+}
+.flow-node--store::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  left: -1px;
+  height: calc(var(--store-lid) * 2);
+  border: 1px solid;
+  border-color: inherit;
+  border-style: inherit;
+  border-radius: 50%;
+  background: var(--border-hairline);
+  pointer-events: none;
+}
+/* An external node keeps the canvas-colored background and wears its tag as a spine along the
+   right edge: a rule, then the word written downward (Hangul stays upright), outside the text
+   flow. The padding makes room for it. */
+.flow-node.is-external {
+  padding-right: 2.25rem;
+  background: var(--surface-canvas);
+}
+.node-spine {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 0.375rem;
+  border-left: 1px solid var(--border-strong);
+  writing-mode: vertical-rl;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+/* On a data store the spine keeps to the cylinder's side, below the lid and above the bottom. */
+.flow-node--store .node-spine {
+  top: calc(var(--store-lid) * 2 + 0.25rem);
+  bottom: calc(var(--store-lid) + 0.25rem);
+}
+/* While the canvas draws a comparison, the outline says how the node differs: an added node is
+   dashed in the added color; a removed one has the removed color and its name struck through. A
+   changed node keeps its outline; its corner glyph tells. */
+.flow-node.change-added {
+  border-style: dashed;
+  border-color: var(--change-added);
+}
+.flow-node.change-removed {
+  border-color: var(--change-removed);
+}
+.flow-node.is-selected {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+/* The kind row keeps to one line: a platform longer than the row is cut at the edge. */
+.node-kind {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+.flow-node--topic .node-kind,
+.flow-node--queue .node-kind,
+.flow-node--store .node-kind {
+  font-size: 0.75rem;
+}
+.node-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin: 0.375rem 0 0;
+  overflow: hidden;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+/* Channel and data store names are the platform's own identifiers, so they read as code. */
+.flow-node--topic .node-name,
+.flow-node--queue .node-name,
+.flow-node--store .node-name {
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+/* A channel's cluster, under its name: a square in the cluster's color (palette.css), then the
+   cluster's name on one line, cut at the card's edge. The peek and the panel show it whole. */
+.node-cluster {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+.node-cluster::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--palette-color);
+}
+.node-cluster-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.flow-node.change-removed .node-name {
+  text-decoration: line-through;
+}
+/* An 18px disc centered on the card's corner: the 14px glyph, 1px of white and a 1px border. */
+.flow-node > .element-flags {
+  position: absolute;
+  top: -0.5625rem;
+  left: -0.5625rem;
+  z-index: 1;
+  padding: 0.0625rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-raised);
+}
+/* The warning disc sits where the store's side meets its lid, not on the box's empty corner. */
+.flow-node--store > .element-flags {
+  top: calc(var(--store-lid) - 0.5625rem);
+}
+/* The change glyph, an 18px disc, on the card's top-right corner as the warning's is on the left. */
+.flow-node > .change-glyph {
+  position: absolute;
+  top: -0.5625rem;
+  right: -0.5625rem;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+}
+.flow-node--store > .change-glyph {
+  top: calc(var(--store-lid) - 0.5625rem);
+}
+.flow-node {
+  transition: box-shadow var(--emphasis-duration);
+}
+.flow-node:hover,
+.react-flow__node.is-peeked .flow-node,
+.react-flow__node.is-related .flow-node {
+  box-shadow: 0 2px 10px rgb(41 37 36 / 0.18);
+}
+.flow-node.is-selected:hover,
+.react-flow__node.is-peeked .flow-node.is-selected,
+.react-flow__node.is-related .flow-node.is-selected {
+  box-shadow:
+    0 0 0 1px var(--ink),
+    0 2px 10px rgb(41 37 36 / 0.18);
+}
+/* While a relationship tool is in use, every node it can take next has a dashed ring and the rest
+   fade (.is-dimmed). The node picked to start from and the candidate under the pointer or the
+   keyboard focus have a solid ink ring. The rings follow the card's own corners. */
+.react-flow__node.is-candidate .flow-node {
+  outline: 1.5px dashed var(--ink-secondary);
+  outline-offset: 3px;
+}
+.react-flow__node.is-source .flow-node,
+.react-flow__node.is-target .flow-node {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+/* That ring also shows the keyboard focus, which would otherwise draw a second, square one. */
+.react-flow__node.is-source:focus-visible,
+.react-flow__node.is-target:focus-visible {
+  outline: none;
+}

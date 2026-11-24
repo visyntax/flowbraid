@@ -1,0 +1,95 @@
+/* How an element differs in the comparison the canvas draws: a plus, a minus or a tilde in white
+   on a disc of the change's color, ink for a changed element. The white rim keeps the disc apart
+   from what it sits on. */
+.change-glyph {
+  flex: none;
+}
+.change-glyph-disc {
+  stroke: var(--surface-raised);
+  stroke-width: 1;
+}
+.change-glyph--added .change-glyph-disc {
+  fill: var(--change-added);
+}
+.change-glyph--removed .change-glyph-disc {
+  fill: var(--change-removed);
+}
+.change-glyph--changed .change-glyph-disc {
+  fill: var(--ink);
+}
+.change-glyph-mark {
+  fill: none;
+  stroke: var(--surface-raised);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.node-platform {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.node-tag {
+  flex: none;
+  padding: 0 0.375rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+}
+.edge-kind {
+  flex: none;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Level 1 additions: the name is cut at two lines, custom text at one line, events are a count;
+   the peek and the panel show the rest. A glyph marks elements with validation warnings: on a card
+   it floats on the top-left corner, straddling the border on a white disc, so nothing inside the
+   card moves because of it; on a chip it leads the first line. Chips are pointer targets for their
+   own edge. */
+.element-flags {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--ink-secondary);
+}
+.flag-glyph {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flag-glyph--warning {
+  color: var(--ink);
+}
+/* Kind glyphs: an application is a box, a topic broadcasts, a queue lines messages up, a data
+   store keeps data. They lead the kind's name wherever it appears (cards, peek, panel, summary,
+   guide) and are decorative beside it. */
+.kind-label {
+  flex: none;
+  white-space: nowrap;
+}
+.kind-glyph {
+  display: inline-block;
+  width: 1.125em;
+  height: 1.125em;
+  margin-right: 0.25rem;
+  vertical-align: -0.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--ink);
+}
+.tag-chip {
+  padding: 0 0.375rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}

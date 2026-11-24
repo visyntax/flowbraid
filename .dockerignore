@@ -1,0 +1,37 @@
+# The image installs dependencies and builds by itself. These are the .gitignore entries with a
+# leading **/ because Docker matches patterns from the context root, not in every folder.
+
+# Dependencies
+**/node_modules
+
+# Build and test output
+**/.react-router
+**/build
+**/dist
+**/coverage
+
+# Local configuration and secrets
+**/.env
+**/.env.*
+
+# Team local directories
+**/.temp
+**/.local
+
+# IDE state (WebStorm and VS Code)
+**/.idea
+**/.vscode
+
+# Local AI tooling (Codex and Claude)
+**/.codex
+**/.claude
+
+# Logs
+**/*.log
+
+# Operating system files
+**/.DS_Store
+**/Thumbs.db
+
+# Git data
+.git

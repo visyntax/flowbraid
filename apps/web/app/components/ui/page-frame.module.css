@@ -1,0 +1,34 @@
+.frame {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  overflow: clip;
+}
+/* No header: the body is the only row. */
+.bare {
+  grid-template-rows: minmax(0, 1fr);
+}
+.body {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  container-type: size;
+  container-name: page-body;
+}
+.body:focus-visible {
+  outline-offset: -4px;
+}
+/* Normal document flow keeps printed and script-free pages complete. */
+@media print, (scripting: none) {
+  .frame {
+    height: auto;
+    min-height: 100dvh;
+    display: block;
+    overflow: visible;
+  }
+  .body {
+    overflow: visible;
+    container-type: normal;
+  }
+}

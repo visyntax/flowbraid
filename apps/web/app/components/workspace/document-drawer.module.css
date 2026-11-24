@@ -1,0 +1,122 @@
+/* Document drawer: the handle on the canvas's right edge and the panel it slides over the canvas.
+   Closed, the drawer sits just outside the canvas and only the handle, which hangs off the drawer's
+   left edge, stays in view. Open, the drawer moves in by its own width. */
+.document-drawer {
+  --drawer-duration: 220ms;
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: 10;
+  width: var(--drawer-width);
+  transform: translateX(100%);
+  transition: transform var(--drawer-duration) cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+}
+.document-drawer.is-open {
+  transform: none;
+}
+.document-panel-toggle {
+  position: absolute;
+  top: 1rem;
+  /* Overlaps the panel's left border by 1px so the handle reads as part of the panel. */
+  right: calc(100% - 1px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  width: var(--drawer-handle-width);
+  min-height: 44px;
+  padding: 0.875rem 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-right: 0;
+  border-radius: 0.375rem 0 0 0.375rem;
+  background: var(--surface-raised);
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.document-panel-toggle:hover {
+  background: var(--surface-canvas);
+  color: var(--ink);
+}
+.document-panel-toggle:focus-visible {
+  /* Drawn inside the handle: a ring outside it would be clipped at the canvas edge. */
+  outline-offset: -4px;
+}
+/* A new selection flashes the closed handle once: the hover look and a ring in the ink of a
+   selected node, fading back to rest. Nothing moves, so reduced motion keeps it; this rule's
+   animation outranks the universal duration rule in base.css. */
+.document-panel-toggle[data-flashing] {
+  animation: panel-toggle-flash 900ms ease-out;
+}
+@keyframes panel-toggle-flash {
+  0%,
+  18% {
+    background: var(--surface-canvas);
+    color: var(--ink);
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+}
+.document-panel-toggle-label {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.06em;
+}
+.panel-toggle-chevron {
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.document-drawer.is-open .panel-toggle-chevron {
+  transform: rotate(180deg);
+}
+/* The panel fills the drawer: every view puts a head over a body that scrolls (panel.module.css).
+   Closed, it stays painted until the slide has finished and is hidden then; the component sets
+   inert as soon as it closes, so the tab order and the accessibility tree drop it immediately.
+   Opening shows it right away. */
+.workspace-panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  /* Every view's text also breaks inside long runs, such as a URL or Korean without spaces that
+     the page's keep-all keeps whole, so text never scrolls the panel sideways. Code blocks scroll
+     inside themselves. */
+  overflow-wrap: anywhere;
+  /* Focusable by script (after "back to the document"); the ring is for keyboard focus only. */
+  outline-offset: -4px;
+  border-left: 1px solid var(--border-strong);
+  background: var(--surface-raised);
+  visibility: hidden;
+  transition: visibility 0s linear var(--drawer-duration);
+  pointer-events: auto;
+}
+.document-drawer.is-open .workspace-panel {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* Without JavaScript nothing can open the drawer, so the panel is shown open and the handle is
+   dropped; the text summary in the info view stays readable. */
+@media (scripting: none) {
+  .document-drawer {
+    transform: none;
+  }
+  .document-panel-toggle {
+    display: none;
+  }
+  .workspace-panel {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The universal transition-duration rule in base.css loses to the drawer's class-level
+     transition, so its duration variable also clears the delay before hiding the panel. */
+  .document-drawer {
+    --drawer-duration: 0ms;
+  }
+}

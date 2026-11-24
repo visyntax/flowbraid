@@ -1,0 +1,90 @@
+/* The code modal (code-modal.tsx) inside the wide form dialog: the document's text, then, from the
+   first try at saving, the problems found in it. Rules that override a form-dialog.module.css class
+   use two classes, so stylesheet order does not decide. */
+
+/* The text takes the body's height above the problems and scrolls inside. JSON wraps, as in the
+   metadata field, so long strings stay readable without scrolling sideways. */
+.code.code {
+  display: block;
+  height: 100%;
+  min-height: 6rem;
+  padding: 0.75rem 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  tab-size: 2;
+  resize: none;
+}
+
+/* The problems take at most about a third of the window and scroll apart from the text. The box
+   reaches a little past the text field's edges, so that a problem's hover background does while
+   its text lines up with the field; reaching past from inside, it would scroll sideways. */
+.problems {
+  display: grid;
+  gap: 0.75rem;
+  max-height: min(14rem, 30dvh);
+  margin-inline: -0.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.heading {
+  margin: 0 0 0.25rem;
+  padding-inline: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.list {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* A problem is a button as wide as the list, its parts on one line where they fit. */
+.problem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 0.5rem;
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: var(--ink-secondary);
+  font: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+.problem:hover {
+  background: var(--surface-canvas);
+  color: var(--ink);
+}
+.line {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.path {
+  flex: none;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  /* The row's 13px line at 12px, so the path sits on the row's baseline. */
+  line-height: 1.625;
+  overflow-wrap: anywhere;
+}
+.text {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+/* Errors are bold ink, as under a modal's fields; warnings are the secondary ink. */
+.error {
+  color: var(--ink);
+}
+.error .text {
+  font-weight: 600;
+}

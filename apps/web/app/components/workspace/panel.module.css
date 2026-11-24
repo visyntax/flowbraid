@@ -1,0 +1,80 @@
+/* The head over every view, over a rule: what the panel shows and its actions, or the way back.
+   As tall as the document list's header, so the two rules line up while the panel is open. */
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: var(--pane-header-height);
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+/* What the document is, set like the list's title. */
+.panel-head-title {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+/* The way back to the document or the info; its arrow lines up with the text below. */
+.panel-back {
+  margin-left: -0.5rem;
+}
+/* The buttons at the right of the head, glyphs only: the document's snapshots, share link and
+   export, then edit in edit mode, a boundary's or a cluster's edit and delete in edit mode, and
+   the document code's edit. The negative margin lines the last glyph up with the panel's right
+   padding instead of the button's. */
+.head-actions {
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+  margin-right: -0.5rem;
+}
+.head-action svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The rest of the view scrolls below the head's rule. It takes focus on a click, so the keyboard
+   then scrolls it; the panel itself keeps the focus moved there by script. */
+.panel-body {
+  min-height: 0;
+  overflow: auto;
+  /* The dock lies over the panel's bottom where the canvas beside the drawer is too narrow for it
+     (mode-dock.module.css): its 1rem offset and 46px height. The end of every view scrolls clear of
+     it, and so does an element the keyboard focuses, with room for its focus ring. */
+  padding-bottom: calc(1rem + 46px);
+  scroll-padding-bottom: calc(1.75rem + 46px);
+  /* The ring a key press then shows is drawn inside, like the panel's: outside, it would cross
+     the head's rule and the panel's edges. */
+  outline-offset: -4px;
+  overscroll-behavior: contain;
+}
+.eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+/* The body under a panel header, set apart from it by a rule. */
+.panel-view {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+}
+.panel-note {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+/* The last part of the info view: the way into the code view, as wide as the panel. A block of
+   its own, so its top margin collapses with the last section's. */
+.view-code {
+  margin: 1.5rem 0 0;
+}
+.view-code-button {
+  justify-content: space-between;
+  width: 100%;
+}

@@ -1,0 +1,139 @@
+/* The peek: a read-only card in screen size next to the hovered or focused element. On a narrow
+   canvas, as a small screen's with a large font, it is never wider than the canvas less the 8px
+   margins and the drawer handle's 44px it keeps clear (MARGIN and RIGHT_RESERVE in peek.tsx). */
+.peek {
+  position: absolute;
+  z-index: 6;
+  width: max-content;
+  max-width: min(18rem, 100% - 60px);
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  background: var(--surface-raised);
+  box-shadow: 0 6px 20px rgb(41 37 36 / 0.14);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.peek p {
+  margin: 0;
+}
+.peek p + p {
+  margin-top: 0.375rem;
+}
+.peek-kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+.peek-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.peek-kind + .peek-name {
+  margin-top: 0.25rem;
+}
+/* While the canvas draws a comparison, the kind row starts with how the element differs: the
+   glyph the canvas marks it with, then the word. */
+.peek-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+/* A peek keeps its identity (kind row, name, label, id) together as a head; a changed element's
+   changed properties, the description and warnings, an edge's events, then the tags, are groups
+   of their own below a rule each. */
+.peek-changes,
+.peek-body,
+.peek-events,
+.peek-tags {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-hairline);
+}
+/* An endpoint name and its kind glyph stay together; a name too long for the line wraps inside. */
+.peek-endpoint {
+  display: inline-block;
+  max-width: 100%;
+}
+.peek-label {
+  color: var(--ink);
+}
+.peek-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.peek-term {
+  font-weight: 600;
+}
+/* The events group: a title line, then every event name as a mono badge. */
+.event-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.event-chip {
+  padding: 0 0.375rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: var(--ink);
+}
+.peek-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.tag-more {
+  font-size: 0.75rem;
+  line-height: 1.375rem;
+}
+.peek-warning {
+  display: flex;
+  gap: 0.375rem;
+  align-items: flex-start;
+  color: var(--ink);
+}
+.peek-warning .flag-glyph {
+  margin-top: 0.1875rem;
+}
+.peek-id {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+/* The boundary an application or a data store belongs to, or the cluster a channel belongs to,
+   last in its head: the color and the name. */
+.peek-group {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+/* What the panel holds, as glyphs on an 18px pill straddling the peek's bottom-right border:
+   notes, code snippets, links, in that order and only those present. */
+.peek-extras {
+  position: absolute;
+  right: 0.625rem;
+  bottom: -0.5625rem;
+  display: inline-flex;
+  gap: 0.375rem;
+  padding: 0.0625rem 0.375rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--ink-secondary);
+}

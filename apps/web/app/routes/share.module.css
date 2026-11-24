@@ -1,0 +1,92 @@
+/* Share page: its own bar over the frame without a list (workspace-frame.module.css). The frame's
+   area is a size container, so the frame's 100cqh ends at the bottom of the viewport rather than
+   a bar's height below it, and the frame for small screens measures its height. */
+.share {
+  height: 100cqh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+/* One line: what the page is at the left, its actions and the language at the right. When both
+   do not fit, the right group wraps under the left one, which keeps at least 16rem, and the right
+   group itself wraps between the copy and the language when it is still too wide. The groups
+   keep 0.5rem apart, so that the bar does not take two lines at just 640~645px, where the padding
+   below and the wordmark grow. */
+.share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+  padding: 0.375rem 1rem 0.375rem 1.5rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--surface-page);
+}
+.lead {
+  display: flex;
+  flex: 1 1 16rem;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+  min-height: 44px;
+}
+.brand {
+  display: inline-flex;
+  flex: none;
+  text-decoration: none;
+}
+.divider {
+  flex: none;
+  width: 1px;
+  height: 1.25rem;
+  background: var(--border-hairline);
+}
+.title {
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.view-only {
+  flex: none;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+.frame {
+  min-height: 0;
+  container: frame-area / size;
+}
+
+@media (width < 640px) {
+  .share-bar {
+    padding-left: 1rem;
+  }
+}
+/* In a narrow bar, as on a phone, the name takes the room of "View only": below 30em, which
+   follows the browser's default font size. */
+@media (width < 30em) {
+  .view-only {
+    display: none;
+  }
+}
+/* Printed or without scripts, the page flows as a whole (page-frame.module.css). */
+@media print, (scripting: none) {
+  .share {
+    display: block;
+    height: auto;
+  }
+  .frame {
+    container-type: normal;
+  }
+}

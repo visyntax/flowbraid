@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build and test output
+.react-router/
+build/
+dist/
+coverage/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Team local directories
+.temp/
+.local/
+
+# IDE state (WebStorm and VS Code)
+.idea/
+.vscode/
+
+# Local AI tooling (Codex and Claude)
+.codex/
+.claude/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

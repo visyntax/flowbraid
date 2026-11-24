@@ -1,0 +1,166 @@
+.graph-canvas {
+  /* The workspace column owns height and borders; this box fills its content area. */
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  background: var(--surface-canvas);
+}
+/* Focused by script after a deletion. The graph layers would cover an outline, so the ring is
+   drawn above them, inside the edit-mode border. */
+.graph-canvas:focus-visible {
+  outline: none;
+}
+.graph-canvas:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: 7;
+  border: 2px solid var(--ink);
+  pointer-events: none;
+}
+.graph-placeholder {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--ink-secondary);
+}
+.graph-placeholder p {
+  margin: 0;
+}
+
+.react-flow {
+  --emphasis-duration: 120ms;
+  --xy-background-color: var(--surface-canvas);
+  --xy-background-pattern-color: var(--border-strong);
+  --xy-edge-stroke: var(--ink-muted);
+  --xy-edge-stroke-selected: var(--ink);
+  --xy-edge-stroke-width: 1.5;
+  --xy-node-background-color: var(--surface-raised);
+  --xy-node-color: var(--ink);
+}
+
+/* Edges are drawn as floating lines between node borders; handles only anchor React Flow. */
+.react-flow__handle {
+  width: 1px;
+  min-width: 0;
+  height: 1px;
+  min-height: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.react-flow__node.selectable:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+.react-flow__node.draggable {
+  cursor: grab;
+}
+.react-flow__node.draggable.dragging {
+  cursor: grabbing;
+}
+
+/* Level 2: hovering emphasizes the element and what it connects to; selecting fades the rest. */
+.react-flow__node {
+  transition: opacity var(--emphasis-duration);
+}
+.react-flow__node.is-dimmed {
+  opacity: 0.4;
+}
+
+/* Edit mode keeps an inner border on the canvas so the mode is always visible. It stays above the
+   graph layers and lets the pointer through. */
+.react-flow.is-editing::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border: 2px solid var(--ink-muted);
+  pointer-events: none;
+}
+
+/* Edit mode: the ghost of a node a node tool is placing, a node's size at the current zoom. It
+   follows the pointer over the canvas, then stays where the node goes while its modal is open.
+   It takes no pointer, and the pointer is a crosshair meanwhile. */
+.node-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed var(--ink-secondary);
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 0.55);
+  color: var(--ink-secondary);
+  font-size: 0.8125rem;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.react-flow.is-placing .react-flow__pane,
+.react-flow.is-placing .react-flow__node {
+  cursor: crosshair;
+}
+
+/* Edit mode: the selected node's toolbar above it, and the selected edge's or boundary's right of
+   its chip or name tab. All keep their size at any zoom; selection-toolbar.tsx places the edge's
+   and the boundary's in screen pixels. */
+.selection-toolbar {
+  position: absolute;
+  z-index: 5;
+}
+.node-toolbar {
+  display: flex;
+  padding: 0.1875rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  background: var(--surface-raised);
+  box-shadow: 0 6px 20px rgb(41 37 36 / 0.14);
+}
+.node-toolbar-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: none;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+.node-toolbar-button:hover {
+  background: var(--surface-canvas);
+  color: var(--ink);
+}
+.node-toolbar-button:focus-visible {
+  outline-offset: 2px;
+}
+.node-toolbar-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Without JavaScript, reserve space beside the open document panel for the placeholder. */
+@media (scripting: none) {
+  .graph-placeholder {
+    /* Centered in the part of the canvas the open panel leaves uncovered. */
+    padding-right: calc(var(--drawer-width) + 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .react-flow {
+    --emphasis-duration: 0ms;
+  }
+}

@@ -1,0 +1,70 @@
+/* What the share page and the page that copies a shared document say in place of the document:
+   the reading line, a message with a title, and the static page's note without scripts. Each one
+   centers itself in a flex parent, such as the canvas box. */
+.status {
+  margin: auto;
+  padding: 2rem 1.5rem;
+  color: var(--ink-secondary);
+}
+.message,
+.script-message {
+  max-width: 30rem;
+  margin: auto;
+  padding: 2rem 1.5rem;
+}
+.script-message {
+  display: none;
+  text-align: center;
+}
+.message h2,
+.script-message h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.message p,
+.script-message p {
+  margin: 0 0 0.75rem;
+  color: var(--ink-secondary);
+}
+.places {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 0 0.75rem;
+  padding-left: 1.125rem;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+.places code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+.message .more {
+  margin-top: -0.5rem;
+  font-size: 0.875rem;
+}
+.message .hint {
+  margin: 1rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.875rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+/* Only scripts read the link, so without them the page says so. */
+@media (scripting: none) {
+  .status {
+    display: none;
+  }
+  .script-message {
+    display: block;
+  }
+}

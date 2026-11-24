@@ -1,0 +1,14 @@
+/* Reading column of the home and the guide, centered under the header. Both pages use it, so the
+   body's left edge stays in place when the header moves between them. */
+.column {
+  width: min(100% - 3rem, 56rem);
+  margin-inline: auto;
+  padding-block: 3rem 6rem;
+}
+
+@media (width < 640px) {
+  .column {
+    width: calc(100% - 2rem);
+    padding-block: 2rem 4rem;
+  }
+}

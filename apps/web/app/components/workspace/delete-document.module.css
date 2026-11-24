@@ -1,0 +1,57 @@
+/* The trash button of a document or a snapshot and the confirmation dialog. Where the button sits
+   is its consumer's: document-list.module.css places a document's, snapshots.module.css a
+   snapshot's. */
+.button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: none;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--surface-canvas);
+  color: var(--ink);
+}
+.glyph {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dialog {
+  /* Preflight's margin reset would pin the modal to the top-left corner. */
+  margin: auto;
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgb(41 37 36 / 0.2);
+}
+.dialog::backdrop {
+  background: rgb(41 37 36 / 0.32);
+}
+.dialog h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.dialog p {
+  margin: 0 0 1.25rem;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

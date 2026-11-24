@@ -1,0 +1,107 @@
+/* The home's canvas figure: a static drawing of a small flow with the canvas's cards, chips and
+   boundary, framed like the guide's example flow. The stage and everything on it are sized in rem
+   (canvas pixels / 16), so the drawing grows with the default font size as one picture; then it
+   takes the largest zoom step that fits the figure's inner width. */
+.figure {
+  container-type: inline-size;
+  margin: 2.5rem 0 0;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-canvas);
+}
+.stage {
+  position: relative;
+  margin-inline: auto;
+}
+.narrow {
+  display: none;
+}
+.edges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.card,
+.chip {
+  position: absolute;
+}
+.chip {
+  transform: translate(-50%, -50%);
+}
+/* Drawn, not clicked: the cards, chips and tab take no pointer, so the canvas's hover shadow and
+   pointer cursor stay off them. */
+.stage .card,
+.stage .tab,
+.stage .label {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Zoom steps, largest first. Each starts below the stage's width at the step before it: the wide
+   stage is 61.75rem wide, the narrow one 34rem. Below 40rem the narrow arrangement takes over. */
+@container (width < 61.75rem) {
+  .wide {
+    zoom: 0.9;
+  }
+}
+@container (width < 55.575rem) {
+  .wide {
+    zoom: 0.8;
+  }
+}
+@container (width < 49.4rem) {
+  .wide {
+    zoom: 0.7;
+  }
+}
+@container (width < 43.225rem) {
+  .wide {
+    zoom: 0.62;
+  }
+}
+@container (width < 40rem) {
+  .wide {
+    display: none;
+  }
+  .narrow {
+    display: block;
+  }
+}
+@container (width < 34rem) {
+  .narrow {
+    zoom: 0.9;
+  }
+}
+@container (width < 30.6rem) {
+  .narrow {
+    zoom: 0.8;
+  }
+}
+@container (width < 27.2rem) {
+  .narrow {
+    zoom: 0.7;
+  }
+}
+@container (width < 23.8rem) {
+  .narrow {
+    zoom: 0.62;
+  }
+}
+@container (width < 21.08rem) {
+  .narrow {
+    zoom: 0.5;
+  }
+}
+@container (width < 17rem) {
+  .narrow {
+    zoom: 0.4;
+  }
+}
+@container (width < 13.6rem) {
+  .narrow {
+    zoom: 0.33;
+  }
+}

@@ -1,0 +1,14 @@
+/* Basic guide code typography also used by directly written kind, state and table labels. */
+.code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+.inline-code {
+  padding: 0.1em 0.3em;
+  border-radius: 0.25rem;
+  background: var(--surface-canvas);
+}
+
+.strong {
+  color: var(--guide-strong-color, inherit);
+}

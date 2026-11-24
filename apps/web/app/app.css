@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+@import "@fontsource-variable/jetbrains-mono";
+@import "@xyflow/react/dist/style.css";
+/* Global app styles enter through this chain; owners import their component modules directly. */
+@import "./styles/base.css";
+@import "./components/graph/react-flow.css";
+@import "./components/graph/node-appearance.css";
+@import "./components/graph/palette.css";
+@import "./components/graph/boundary.css";
+@import "./components/graph/vocabulary.css";
+@import "./components/graph/edge-labels.css";
+@import "./components/graph/peek.css";
+@import "./components/graph/legend.css";
+
+:root {
+  --surface-page: #fafaf9;
+  --surface-canvas: #f5f5f4;
+  --surface-raised: #ffffff;
+  --border-hairline: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --ink: #292524;
+  --ink-secondary: #57534e;
+  --ink-muted: #78716c;
+  --stroke-muted: #a8a29e;
+  /* What a comparison added and removed. */
+  --change-added: #1d4ed8;
+  --change-removed: #b45309;
+  /* The palette, named as a boundary's or a cluster's `color` names it. */
+  --palette-teal: #0f766e;
+  --palette-purple: #7e22ce;
+  --palette-olive: #4d7c0f;
+  --palette-pink: #be185d;
+  --palette-green: #15803d;
+  --palette-slate: #475569;
+  --radius: 0.75rem;
+  /* The sticky header's height on a single line; scroll offsets are derived from it. */
+  --header-height: 64px;
+  /* App fonts are unconditional tokens, independent of Tailwind theme usage analysis. */
+  --font-sans: "Pretendard Variable", Pretendard, "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", Consolas, monospace;
+}

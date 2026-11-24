@@ -1,0 +1,18 @@
+.error-page {
+  max-width: 44rem;
+  margin: 15vh auto;
+  padding: 2rem;
+}
+.error-page h1 {
+  font-size: 2rem;
+}
+.error-page a {
+  display: inline-block;
+  margin-top: 1.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.error-wordmark {
+  display: flex;
+}

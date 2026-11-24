@@ -1,0 +1,24 @@
+/* Save failure: an ink bubble above the dock, like the undo notice (undo-toast.module.css), with
+   the warning glyph of the graph's vocabulary. mode-dock.module.css places it. */
+.warning {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: min(28rem, calc(100vw - 2rem));
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--surface-raised);
+  box-shadow: 0 6px 20px rgb(41 37 36 / 0.24);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.glyph {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

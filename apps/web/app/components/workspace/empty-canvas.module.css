@@ -1,0 +1,29 @@
+/* An empty document's hint in the middle of the canvas, above the graph and below the dock and the
+   drawer: centered on the canvas, or on the part the open drawer leaves uncovered, moving with the
+   drawer over its duration and curve (document-drawer.module.css). */
+.hint {
+  --hint-duration: 220ms;
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  z-index: 5;
+  width: max-content;
+  max-width: min(26rem, calc(100% - 4rem));
+  margin: 0;
+  color: var(--ink-secondary);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  transition: left var(--hint-duration) cubic-bezier(0.2, 0, 0, 1);
+  pointer-events: none;
+}
+/* --drawer-width resolves its percentage against the canvas, the hint's containing block. */
+.hint.is-shifted {
+  left: calc((100% - var(--drawer-width)) / 2);
+  max-width: min(26rem, calc(100% - var(--drawer-width) - 4rem));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    --hint-duration: 0ms;
+  }
+}

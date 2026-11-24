@@ -1,0 +1,16 @@
+.code-block {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--code-block-radius, 0.5rem);
+  background: var(--surface-raised);
+  font-family: var(--font-mono);
+  font-size: var(--code-block-font-size, 0.75rem);
+  line-height: 1.5;
+  tab-size: 2;
+}
+.code-block > code {
+  font-family: inherit;
+  font-size: inherit;
+}

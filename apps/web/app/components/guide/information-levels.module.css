@@ -1,0 +1,531 @@
+/* The information levels of the guide: an example node, relationship, boundary and cluster, each
+   drawn on the canvas, in the peek and in the details panel. A level names itself and where it
+   appears, then pairs the drawing, whose numbered pins point at parts, with a list under the same
+   numbers. Drawings use the canvas vocabulary and are hidden from assistive technology. One column
+   below 840px (query below). */
+.levels {
+  margin: 0 0 2rem;
+}
+.block + .block {
+  margin-top: 3rem;
+}
+.block-title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.block-example {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+.level {
+  display: grid;
+  grid-template-columns: 22rem minmax(0, 1fr);
+  gap: 1rem 2rem;
+  align-items: start;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+}
+/* A relationship on the canvas needs both of its nodes, so its drawing takes the whole width. */
+.level-wide {
+  grid-template-columns: minmax(0, 1fr);
+}
+.level-head {
+  grid-column: 1 / -1;
+}
+.level-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.level-where {
+  margin: 0.125rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+.level-parts {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+.level-wide .level-parts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
+}
+.level-parts li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+.part-term {
+  font-weight: 600;
+  color: var(--ink);
+}
+.level-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+
+/* List numbers and pins: ink discs with a white number. */
+.part-number,
+.pin {
+  position: absolute;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface-raised);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.125rem;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  writing-mode: horizontal-tb;
+}
+.part-number {
+  top: 0.125rem;
+  left: 0;
+}
+/* A pin stands beside the part it marks, joined to it by a leader --pin-leader long. Its containing
+   block is the part itself, or a wrapper around a shared component. */
+.pin {
+  z-index: 1;
+}
+.pin::after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+}
+.pin-top {
+  bottom: calc(100% + var(--pin-leader, 1rem));
+  left: calc(50% - 0.5625rem);
+}
+.pin-top::after {
+  top: 100%;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  height: var(--pin-leader, 1rem);
+}
+.pin-bottom {
+  top: calc(100% + var(--pin-leader, 1rem));
+  left: calc(50% - 0.5625rem);
+}
+.pin-bottom::after {
+  bottom: 100%;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  height: var(--pin-leader, 1rem);
+}
+.pin-left {
+  top: calc(50% - 0.5625rem);
+  right: calc(100% + var(--pin-leader, 1rem));
+}
+.pin-left::after {
+  top: calc(50% - 0.5px);
+  left: 100%;
+  width: var(--pin-leader, 1rem);
+  height: 1px;
+}
+.pin-right {
+  top: calc(50% - 0.5625rem);
+  left: calc(100% + var(--pin-leader, 1rem));
+}
+.pin-right::after {
+  top: calc(50% - 0.5px);
+  right: 100%;
+  width: var(--pin-leader, 1rem);
+  height: 1px;
+}
+.mark {
+  position: relative;
+}
+.wrap-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Drawings keep the canvas's card widths, not the guide column's. */
+.card-drawing,
+.edge-drawing {
+  --flow-node-width: initial;
+}
+/* Room for the pins: the card, 224px, fits a 320px window with its pins on both sides. */
+.card-drawing {
+  padding: 2.75rem 0 0.5rem 1.5rem;
+}
+/* On the canvas the kind row cuts a platform longer than the card; here its pins stand above it. */
+.card-drawing .kind-row {
+  --pin-leader: 1.5rem;
+  overflow: visible;
+}
+.corner-mark {
+  --pin-leader: 0.75rem;
+}
+.name-mark {
+  --pin-leader: 1.625rem;
+  position: relative;
+  display: block;
+}
+.spine-mark {
+  --pin-leader: 0.875rem;
+}
+
+/* The peek stands in the flow instead of floating over the canvas, and leaves room on its right
+   for the pins. */
+.peek-drawing {
+  padding: 0.25rem 0 2.5rem;
+}
+.peek-drawing .peek-box {
+  --pin-leader: 1.625rem;
+  position: relative;
+  max-width: min(18rem, 100% - 1.875rem);
+}
+.extras-mark {
+  --pin-leader: 0.625rem;
+}
+
+/* The relationship on the canvas: both nodes, the line and its chip. */
+.edge-scroll {
+  overflow-x: auto;
+}
+.edge-drawing {
+  display: flex;
+  align-items: center;
+  min-width: 40rem;
+  padding: 2.75rem 0 2.5rem;
+}
+.edge-end {
+  flex: none;
+}
+.edge-link {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+}
+.edge-line {
+  position: absolute;
+  top: calc(50% - 0.375rem);
+  left: 0;
+  width: 100%;
+  height: 0.75rem;
+  overflow: visible;
+}
+.edge-arrow {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+}
+.line-mark {
+  --pin-leader: 1rem;
+  position: absolute;
+  top: 50%;
+  right: 2rem;
+}
+/* The chip is drawn, not clicked. */
+.edge-drawing .chip {
+  --pin-leader: 1.5rem;
+  position: relative;
+  cursor: default;
+  pointer-events: none;
+}
+.label-mark {
+  --pin-leader: 0.625rem;
+  position: relative;
+  display: grid;
+  min-width: 0;
+}
+
+/* The boundary on the canvas: the region stands in the flow around its member, a little tighter
+   than on the canvas so that it fits a 320px window, with the name tab in its corner. The pins of
+   the tab and the region stand above it, the band's below. */
+.boundary-drawing {
+  --flow-node-width: initial;
+  padding: 2.75rem 0;
+}
+.boundary-drawing .region {
+  --pin-leader: 1.5rem;
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  padding: 3rem 1rem 1rem;
+}
+/* The tab is drawn, not clicked, and its pin stands outside it. */
+.boundary-drawing .tab {
+  overflow: visible;
+  cursor: default;
+  pointer-events: none;
+}
+.region-mark {
+  position: absolute;
+  top: 0;
+  right: 2.5rem;
+}
+.band-mark {
+  --pin-leader: 1.75rem;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+}
+
+/* The cluster on the canvas: its line on the channel's card, with the pin to its left. */
+.cluster-mark {
+  --pin-leader: 1rem;
+  position: relative;
+}
+
+/* The details panel, drawn smaller than the workspace's: a strip of canvas with the handle, then
+   the panel's sections in their order. The pins stand to the right of the panel. */
+.panel-drawing {
+  --pin-leader: 1.875rem;
+  position: relative;
+  max-width: 18.75rem;
+  margin-right: 2rem;
+  padding-left: 1.75rem;
+  background: var(--surface-canvas);
+}
+.panel-handle {
+  position: absolute;
+  top: 1rem;
+  left: 0.375rem;
+  width: 1.375rem;
+  padding: 0.625rem 0;
+  border: 1px solid var(--border-strong);
+  border-right: 0;
+  border-radius: 0.375rem 0 0 0.375rem;
+  background: var(--surface-raised);
+  color: var(--ink-secondary);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  writing-mode: vertical-rl;
+}
+.panel {
+  padding: 0.875rem 1rem 1rem;
+  border-left: 1px solid var(--border-strong);
+  background: var(--surface-raised);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+/* The panel's head: the way back, over a rule across the panel, as in the workspace. */
+.panel-back {
+  margin: -0.875rem -1rem 0.625rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+.panel-eyebrow {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+.panel-title {
+  margin: 0.125rem 0 0.375rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.panel-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin: 0 0 0.375rem;
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+.panel-label {
+  margin: 0 0 0.375rem;
+  font-weight: 500;
+}
+.panel-id {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0 0 0.375rem;
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+.panel-id code,
+.panel-facts code,
+.panel-metadata code,
+.panel-mono {
+  font-family: var(--font-mono);
+}
+.panel-id code {
+  color: var(--ink);
+}
+.panel-description {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+/* The head is set apart from the sections by a rule, as in the panel. */
+.panel-head {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+/* The last line: the button that switches the panel to the JSON. */
+.panel-code-button {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.875rem 0 0;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+}
+.panel-warnings,
+.panel-section {
+  margin-top: 0.875rem;
+}
+.panel-warnings {
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--ink);
+  border-radius: 0.5rem;
+  background: var(--surface-canvas);
+}
+.panel-group + .panel-group {
+  margin-top: 0.625rem;
+}
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+.panel-warnings .panel-heading {
+  color: var(--ink);
+}
+.panel-warning {
+  display: flex;
+  gap: 0.375rem;
+  align-items: flex-start;
+  margin: 0;
+}
+.warning-glyph {
+  margin-top: 0.1875rem;
+}
+.panel-subheading {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+.panel-item {
+  display: grid;
+  gap: 0.0625rem;
+  margin: 0;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.5rem;
+}
+.panel-item + .panel-item {
+  margin-top: 0.25rem;
+}
+.panel-item-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+.panel-item-kind {
+  font-weight: 600;
+}
+.panel-meta {
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+.panel-clip {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.panel-link {
+  margin: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.panel-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+.panel-code {
+  margin: 0;
+  padding: 0.5rem 0.625rem;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+.panel-events,
+.panel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.panel-events li {
+  padding: 0 0.375rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.25rem;
+}
+.panel-metadata {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.25rem 0.5rem;
+  margin: 0;
+  font-size: 0.75rem;
+}
+.panel-metadata > div {
+  display: contents;
+}
+.panel-metadata dt {
+  color: var(--ink-secondary);
+}
+.panel-metadata dd {
+  margin: 0;
+}
+
+@media (width < 840px) {
+  .level,
+  .level-wide .level-parts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

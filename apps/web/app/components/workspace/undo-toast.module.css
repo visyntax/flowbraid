@@ -1,0 +1,47 @@
+/* Undo notice: an ink bubble right above the dock (mode-dock.module.css places it). The status
+   region itself has no size while no notice is shown. */
+.region {
+  display: flex;
+  justify-content: center;
+}
+/* While empty, the region takes back the gap the dock area leaves around it, as the tool hint's
+   does (tool-hint.module.css), so a save warning above keeps the usual gap to what is under it. */
+.region:empty {
+  margin-top: -0.5rem;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: min(28rem, calc(100vw - 2rem));
+  padding: 0.375rem 0.375rem 0.375rem 0.875rem;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: var(--surface-raised);
+  box-shadow: 0 6px 20px rgb(41 37 36 / 0.24);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.message {
+  margin: 0;
+}
+.action {
+  flex: none;
+  min-height: 32px;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: none;
+  color: var(--surface-raised);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.action:hover {
+  background: var(--ink-secondary);
+}
+/* The page's ink focus ring would vanish on the ink bubble. */
+.action:focus-visible {
+  outline-color: var(--surface-raised);
+  outline-offset: -3px;
+}

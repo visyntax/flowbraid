@@ -1,0 +1,85 @@
+/* AppHeader and LanguageSwitch explicitly share the header's link presentation. */
+.app-header {
+  /* As a grid item, the header keeps enlarged focus outlines above the body without positioning. */
+  z-index: 20;
+  min-height: var(--header-height);
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-inline: 1.5rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--surface-page);
+}
+.app-header-brand {
+  display: inline-flex;
+  text-decoration: none;
+}
+.app-header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+.header-links {
+  display: flex;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+.header-link {
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  text-decoration: none;
+  color: var(--ink-secondary);
+}
+.header-link[aria-current="page"] {
+  font-weight: 600;
+}
+.language-switch {
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border-hairline);
+}
+/* Nothing before it, as on the share page's bar: no rule. */
+.language-switch.undivided {
+  padding-left: 0;
+  border-left: 0;
+}
+
+@media (width < 640px) {
+  .app-header {
+    padding-inline: 1rem;
+  }
+  .header-link {
+    padding-inline: 0.625rem;
+  }
+}
+
+/* Below 480px the three page links, the language switch and the wordmark no longer fit on two rows
+   as they wrap by themselves. The language switch joins the wordmark's row and the page links take
+   the second row, so the header always has two rows. Tab order stays wordmark, page links,
+   language. */
+@media (width < 480px) {
+  .app-header-tools {
+    display: contents;
+  }
+  .language-switch {
+    order: 1;
+    margin-left: auto;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .header-links:not(.language-switch) {
+    order: 2;
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+}

@@ -1,0 +1,12 @@
+/* Consumers own geometry, typography and base colors. State specificity wins in either load order. */
+.item:hover {
+  background: var(--surface-canvas);
+}
+.item:is([aria-current="page"], [aria-current="true"], [aria-selected="true"]) {
+  background: var(--surface-raised);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+.item:is([aria-current="page"], [aria-current="true"], [aria-selected="true"]):hover {
+  background: var(--surface-canvas);
+}

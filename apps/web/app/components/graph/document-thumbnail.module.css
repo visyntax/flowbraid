@@ -1,0 +1,61 @@
+/* A document's thumbnail: its canvas layout as shapes, without text. Outlines and lines keep their
+   width at any size. Channels and data stores take the canvas card's strong border, drawn thicker
+   than on the canvas so that it still shows on the canvas surface at this size. */
+.thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.region,
+.edge,
+.app,
+.channel,
+.store,
+.lid,
+.accent {
+  vector-effect: non-scaling-stroke;
+}
+.region {
+  fill: color-mix(in srgb, var(--palette-color) 9%, transparent);
+  stroke: color-mix(in srgb, var(--palette-color) 45%, transparent);
+}
+.tab,
+.band {
+  fill: var(--palette-color);
+}
+.edge {
+  stroke: var(--ink-muted);
+  stroke-width: 1.25;
+}
+.influence {
+  stroke-dasharray: 2 4;
+}
+.app,
+.channel,
+.store {
+  fill: var(--surface-raised);
+}
+.external {
+  fill: var(--surface-canvas);
+}
+.app {
+  stroke: var(--ink-secondary);
+  stroke-width: 1.5;
+}
+.channel,
+.store,
+.lid,
+.accent {
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+.lid {
+  fill: var(--border-hairline);
+}
+.accent {
+  stroke-width: 3;
+}
+.name {
+  fill: var(--ink-secondary);
+  opacity: 0.45;
+}

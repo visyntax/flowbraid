@@ -1,0 +1,30 @@
+/* The palette boundaries and clusters are drawn with: a class per color sets --palette-color from
+   its token (app.css), and whatever draws a group reads that variable. */
+.palette--teal {
+  --palette-color: var(--palette-teal);
+}
+.palette--purple {
+  --palette-color: var(--palette-purple);
+}
+.palette--olive {
+  --palette-color: var(--palette-olive);
+}
+.palette--pink {
+  --palette-color: var(--palette-pink);
+}
+.palette--green {
+  --palette-color: var(--palette-green);
+}
+.palette--slate {
+  --palette-color: var(--palette-slate);
+}
+
+/* The square before a group's name outside the canvas: in the peeks, the panel and the summary. */
+.color-swatch {
+  display: inline-block;
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: var(--palette-color);
+}

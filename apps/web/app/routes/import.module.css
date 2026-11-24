@@ -1,0 +1,7 @@
+/* The page that copies a shared document into the workspace: what it is doing, or why it could
+   not, in the middle of the body under the site header (share-message.module.css). */
+.import {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}

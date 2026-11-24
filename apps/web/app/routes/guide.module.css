@@ -1,0 +1,334 @@
+/* Guide: the document syntax and the canvas, explained in the shared page column
+   (styles/page-column.module.css). Node cards reuse the canvas node styles. */
+.guide {
+  --flow-node-width: auto;
+  overflow-wrap: anywhere;
+}
+.guide-hero {
+  max-width: 44rem;
+  margin-bottom: 2rem;
+}
+.guide-hero h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.guide-lead {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  color: var(--ink-secondary);
+}
+.guide-intro {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+.guide-kind-code {
+  padding: 0.1em 0.3em;
+  border-radius: 0.25rem;
+  background: var(--surface-canvas);
+}
+.guide-contents ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+.guide-contents a {
+  display: inline-flex;
+  gap: 0.5rem;
+  min-height: 40px;
+  align-items: center;
+  color: var(--ink-secondary);
+  text-decoration: none;
+}
+.guide-contents a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.guide-number {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.guide-note,
+.guide-callout,
+.guide-closing {
+  --guide-strong-color: var(--ink);
+}
+
+.guide-section {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 3rem;
+  border-top: 1px solid var(--border-hairline);
+  /* The header is outside the scroller; only the reading gap is needed. */
+  scroll-margin-top: 1.5rem;
+}
+.guide-first-section {
+  margin-top: 3rem;
+}
+.guide-section-number {
+  margin: 0;
+  padding-top: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+.guide-section h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+.guide-subheading {
+  margin: 0 0 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.guide-section-intro {
+  max-width: 44rem;
+  margin: 0.75rem 0 1.5rem;
+  color: var(--ink-secondary);
+}
+.guide-kinds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.guide-kind p {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+.guide-note {
+  margin: 1.5rem 0 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--border-strong);
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+.guide-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.875rem;
+}
+.guide-table caption {
+  padding-bottom: 0.75rem;
+  text-align: left;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+.guide-table th,
+.guide-table td {
+  padding: 0.875rem 0.75rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-hairline);
+}
+.guide-table thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--surface-canvas);
+}
+.guide-table tbody th {
+  font-weight: 600;
+}
+.guide-edge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.guide-callout {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+}
+.guide-callout p {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+}
+.guide-influence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+.guide-influence > span {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+}
+.guide-influence > .guide-influence-arrow {
+  padding: 0;
+  border: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+.guide-rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2.5rem;
+}
+.guide-rule {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border-hairline);
+}
+.guide-rule p {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+}
+.guide-code-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-hairline);
+  border-bottom: 0;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--surface-canvas);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+.guide-code {
+  --code-block-radius: 0 0 0.5rem 0.5rem;
+  --code-block-font-size: 0.8125rem;
+}
+/* The sharing section's code examples follow its steps, each under its own heading. */
+.guide-code-example {
+  margin-top: 1.5rem;
+}
+.guide-fields {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.875rem;
+}
+.guide-fields > div {
+  display: contents;
+}
+.guide-fields dt {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+.guide-fields dd {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+/* The AI section's files: their names are links, in a column wide enough for them. */
+.guide-files {
+  grid-template-columns: 12rem minmax(0, 1fr);
+}
+.guide-files a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.guide-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.guide-steps li {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: 0.9375rem;
+}
+.guide-steps span {
+  color: var(--ink-secondary);
+}
+/* Steps after a field list keep a field list's distance: the planned documents' after the
+   statuses, and the AI section's after the files. */
+.guide-steps-after-fields {
+  margin-top: 1.5rem;
+}
+.guide-closing {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--surface-canvas);
+}
+.guide-closing p {
+  margin: 0;
+}
+.guide-closing p + p {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+}
+.guide-list {
+  margin: 0 0 2rem;
+  padding-left: 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+}
+.guide-list li {
+  margin: 0.375rem 0;
+}
+/* The way to the workspace that ends the page, after the last section's note. */
+.guide-end {
+  margin-top: 2rem;
+}
+/* Skip link and contents targets are focused by script; the ring is drawn inside the box. */
+.guide-section:focus-visible {
+  outline-offset: -4px;
+}
+/* Leave a small gap above focused controls inside the body scroller. */
+.guide :is(a, button) {
+  scroll-margin-top: 0.5rem;
+}
+
+@media (width < 640px) {
+  .guide-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    padding-block: 2.25rem;
+  }
+  .guide-first-section {
+    margin-top: 2.25rem;
+  }
+  .guide-section-number {
+    padding-top: 0;
+  }
+  .guide-kinds,
+  .guide-rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide-fields,
+  .guide-steps li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+  .guide-fields {
+    gap: 0.75rem 0;
+  }
+  .guide-fields > div {
+    display: grid;
+    gap: 0.125rem;
+  }
+}

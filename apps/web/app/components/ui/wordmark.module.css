@@ -1,0 +1,14 @@
+.wordmark {
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: -0.07em;
+}
+.wordmark-dot {
+  color: var(--ink-muted);
+}
+
+@media (width < 640px) {
+  .wordmark {
+    font-size: 1.375rem;
+  }
+}

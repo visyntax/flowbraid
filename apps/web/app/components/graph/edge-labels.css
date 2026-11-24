@@ -1,0 +1,96 @@
+.edge-label-group {
+  position: absolute;
+  display: grid;
+  gap: 0.5rem;
+  max-width: 12rem;
+  pointer-events: none;
+}
+.edge-label-direction {
+  display: grid;
+  gap: 0.25rem;
+}
+.edge-label-endpoints {
+  padding: 0 0.25rem;
+  border-radius: 0.25rem;
+  background: var(--surface-raised);
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Chips are the lightest element: at most two lines of 12px text. The first line holds the kind,
+   the event count and the glyph and never wraps; the second holds the label, cut with an ellipsis.
+   Event names stay off the canvas; the peek shows them and whatever was cut. */
+.edge-label {
+  display: grid;
+  max-width: 12rem;
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.25rem;
+  background: var(--surface-raised);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  text-align: left;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    opacity var(--emphasis-duration),
+    border-color var(--emphasis-duration);
+}
+/* While the canvas draws a comparison, the chip says how its edge differs as its line does: an
+   added one is dashed in the added color, a removed one has the removed color and its kind struck
+   through. Selection still turns it ink. */
+.edge-label.change-added {
+  border-style: dashed;
+  border-color: var(--change-added);
+}
+.edge-label.change-removed {
+  border-color: var(--change-removed);
+}
+.edge-label.change-removed .edge-kind {
+  text-decoration: line-through;
+}
+.edge-label.is-selected {
+  border-color: var(--ink);
+}
+.edge-label-main {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.edge-count {
+  flex: none;
+  min-width: 1.125rem;
+  padding: 0 0.3125rem;
+  border-radius: 999px;
+  background: var(--surface-canvas);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  text-align: center;
+}
+.edge-label .element-flags {
+  flex: none;
+}
+.edge-label .change-glyph {
+  width: 14px;
+  height: 14px;
+}
+.edge-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.edge-label:hover,
+.edge-label.is-related {
+  border-color: var(--ink-secondary);
+}
+.edge-label.is-dimmed {
+  opacity: 0.4;
+}

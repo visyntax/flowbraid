@@ -1,0 +1,379 @@
+/* Workspace and samples page: the document list and the canvas, with the document panel as a
+   drawer over the canvas. Two columns once the shell's width reaches 864px, which is the 224px list
+   plus the 640px minimum graph area. Narrower, the layout is stacked: a bar shows the current
+   document and its action, and the list becomes a drawer that slides down from under the bar over
+   the canvas. In both layouts the canvas fills the height left, so the page body does not scroll.
+   The drawers never take layout space. Below a 640px graph area or a 480px viewport height, the
+   panels give way to a notice (queries below); a frame for small screens has smaller sizes. */
+.workspace-shell {
+  container-type: inline-size;
+  container-name: shell;
+}
+/* Without scripts the stacked layout scrolls the document as a whole. Keeping the scrollbar's
+   room keeps the width the queries measure the same whether or not the page scrolls. */
+@media (scripting: none) and (width < 864px) {
+  /* biome-ignore lint/correctness/noUnknownPseudoClass: CSS Modules targets the root document attribute through :global. */
+  :global(html:is([data-page="workspace"], [data-page="samples"])) {
+    scrollbar-gutter: stable;
+  }
+}
+.workspace-notice {
+  display: none;
+  grid-column: 1 / -1;
+  max-width: 32rem;
+  padding: 2.5rem 1.5rem;
+}
+.workspace-notice h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.workspace-notice p {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+/* Stacked: the bar on top and the canvas under it, filling the body's height but at least 320px.
+   The list drawer shares the canvas's grid cell and lies above it. */
+.workspace {
+  /* The document drawer's duration and curve (document-drawer.module.css). */
+  --drawer-duration: 220ms;
+  /* The height of the list's header and of the document panel's head, rule included, so that the
+     two rules line up while the panel is open (document-list.module.css, panel.module.css). */
+  --pane-header-height: 3rem;
+  /* The canvas's least height in both layouts; small screens lower it to their own size. */
+  --canvas-min-height: 320px;
+  display: grid;
+  grid-template-rows: auto minmax(var(--canvas-min-height), 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  height: 100cqh;
+}
+/* Opaque and above the drawer, which slides out from under it. */
+.workspace-bar {
+  grid-row: 1;
+  grid-column: 1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface-page);
+}
+/* Looks like the selected list item: name, a one-line description, and the list's size. The
+   description line keeps its height when empty, so the bar's height never changes. */
+.bar-summary {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+.bar-toggle {
+  cursor: pointer;
+}
+.bar-toggle:hover {
+  background: var(--surface-canvas);
+}
+.bar-summary.is-empty {
+  border-color: transparent;
+  background: none;
+  color: var(--ink-secondary);
+}
+.bar-text {
+  display: grid;
+  flex: 1;
+  gap: 0.125rem;
+  min-width: 0;
+}
+/* The name's line: the name, cut before what follows it, such as a planned document's badge. */
+.bar-title {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.bar-name {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bar-description {
+  min-height: 1lh;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bar-count {
+  flex: none;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+.bar-chevron {
+  flex: none;
+  color: var(--ink-secondary);
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bar-toggle[aria-expanded="true"] .bar-chevron {
+  transform: rotate(180deg);
+}
+.bar-action {
+  flex: none;
+}
+
+/* The list drawer covers the whole canvas box. Closed, it waits above its cell, behind the bar
+   and outside the scrolling body, and is hidden once the slide has finished; the frame sets inert
+   as soon as it closes. Opening shows it right away. In both layouts the box hands its whole
+   height to the list, whose items scroll below its header. */
+.workspace-list {
+  grid-row: 2;
+  grid-column: 1;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--surface-page);
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition:
+    transform var(--drawer-duration) cubic-bezier(0.2, 0, 0, 1),
+    visibility 0s linear var(--drawer-duration);
+}
+.workspace-list.is-open {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+/* The drawer's list only chooses; the shown document's action is on the bar. */
+.workspace-list [data-selected-action] {
+  display: none;
+}
+.workspace-canvas {
+  /* The peek reserves the same handle width in components/graph/peek.tsx (RIGHT_RESERVE).
+     Both the drawer and the no-script placeholder resolve percentages against this canvas. */
+  --drawer-handle-width: 44px;
+  --drawer-width: min(352px, 100% - var(--drawer-handle-width));
+  grid-row: 2;
+  grid-column: 1;
+  /* Holds the document drawer: the closed drawer is clipped outside the right edge, and the
+     drawer's z-index stays above React Flow's layers without escaping this box. */
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-block: 1px solid var(--border-hairline);
+  background: var(--surface-raised);
+}
+
+/* Unsupported sizes: a graph area under 640px (the MIN_CANVAS_WIDTH threshold in graph-canvas.tsx)
+   or a viewport under 480px tall. When stacked, the graph area is the shell's content width; in the
+   two-column layout it is at least 640px by construction, so both checks agree with the canvas.
+   The document drawer is inside the canvas box, so hiding that hides the panel too. A frame for
+   small screens has its own sizes, below. */
+@container shell (width < 640px) {
+  .workspace-shell:not(.small-screens) .workspace {
+    grid-template-rows: none;
+  }
+  .workspace-shell:not(.small-screens) .workspace-bar,
+  .workspace-shell:not(.small-screens) .workspace-list,
+  .workspace-shell:not(.small-screens) .workspace-canvas {
+    display: none;
+  }
+  .workspace-shell:not(.small-screens) .workspace-notice {
+    display: block;
+  }
+}
+@media (height < 480px) {
+  .workspace-shell:not(.small-screens) .workspace {
+    grid-template-rows: none;
+  }
+  .workspace-shell:not(.small-screens) .workspace-bar,
+  .workspace-shell:not(.small-screens) .workspace-list,
+  .workspace-shell:not(.small-screens) .workspace-canvas {
+    display: none;
+  }
+  .workspace-shell:not(.small-screens) .workspace-notice {
+    display: block;
+  }
+}
+
+/* Small screens, as on the share page, which has neither list nor bar: a graph area under 360px
+   wide or 240px tall (SMALL_SCREEN_CANVAS_WIDTH and SMALL_SCREEN_CANVAS_HEIGHT in
+   workspace-frame.tsx). The height is that of the area the page gives the frame, the frame-area
+   size container (share.module.css): a page bar that wraps to more lines leaves the canvas less
+   height, and the notice takes its place before the page body would scroll. */
+.small-screens .workspace {
+  --canvas-min-height: 240px;
+}
+@container shell (width < 360px) {
+  .small-screens .workspace {
+    grid-template-rows: none;
+  }
+  .small-screens .workspace-canvas {
+    display: none;
+  }
+  .small-screens .workspace-notice {
+    display: block;
+  }
+}
+@container frame-area (height < 240px) {
+  .small-screens .workspace {
+    grid-template-rows: none;
+  }
+  .small-screens .workspace-canvas {
+    display: none;
+  }
+  .small-screens .workspace-notice {
+    display: block;
+  }
+}
+
+/* Nothing opens the drawer without scripts, and a printout has none: the list stays in the page
+   above a 560px canvas and the bar is dropped, as the document drawer drops its handle. The
+   document then scrolls as a whole (page-frame.module.css). */
+@media print, (scripting: none) {
+  .workspace {
+    display: block;
+    height: auto;
+  }
+  .workspace-bar {
+    display: none;
+  }
+  .workspace-list {
+    position: static;
+    border-top: 0;
+    border-bottom-color: var(--border-hairline);
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+  .workspace-list [data-selected-action] {
+    display: block;
+  }
+  .workspace-canvas {
+    height: 560px;
+  }
+}
+
+/* The body size container supplies the actual height remaining below a wrapped header.
+   The canvas keeps its minimum height and any overflow scrolls inside the page body. */
+@container shell (width >= 864px) {
+  .workspace {
+    height: 100cqh;
+    min-height: var(--canvas-min-height);
+    display: grid;
+    grid-template-rows: none;
+    grid-template-columns: 224px minmax(0, 1fr);
+  }
+  .workspace-bar {
+    display: none;
+  }
+  /* The column keeps none of the drawer's own styles, so it renders as it did before the drawer. */
+  .workspace-list {
+    grid-row: auto;
+    grid-column: auto;
+    position: static;
+    border-block: 0;
+    border-right: 1px solid var(--border-hairline);
+    background: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+  .workspace-list [data-selected-action] {
+    display: block;
+  }
+  .workspace-canvas {
+    grid-row: auto;
+    grid-column: auto;
+    min-height: var(--canvas-min-height);
+    height: auto;
+    border-top: 0;
+  }
+}
+
+@media (scripting: none) {
+  @container shell (width >= 864px) {
+    .workspace {
+      height: calc(100dvh - var(--header-height));
+    }
+  }
+}
+
+/* At the exact two-column boundary an initial stacked layout can create a scrollbar that
+   keeps its own width below 864px. If the viewport and body height can fit two columns,
+   establish that layout first; its scrollbar disappears and the shell has the full width.
+   Short bodies still use the shell query above and can scroll without clipping the canvas. */
+@media (width >= 864px) and (height >= 480px) {
+  @container page-body (height >= 320px) {
+    .workspace {
+      height: 100cqh;
+      min-height: var(--canvas-min-height);
+      display: grid;
+      grid-template-rows: none;
+      grid-template-columns: 224px minmax(0, 1fr);
+    }
+    .workspace-bar {
+      display: none;
+    }
+    .workspace-list {
+      grid-row: auto;
+      grid-column: auto;
+      position: static;
+      border-block: 0;
+      border-right: 1px solid var(--border-hairline);
+      background: none;
+      transform: none;
+      visibility: visible;
+      transition: none;
+    }
+    .workspace-list [data-selected-action] {
+      display: block;
+    }
+    .workspace-canvas {
+      grid-row: auto;
+      grid-column: auto;
+      min-height: var(--canvas-min-height);
+      height: auto;
+      border-top: 0;
+    }
+  }
+}
+
+/* No list, as on the share page: the canvas box takes the whole width in both layouts, and the
+   page's own bar above it draws the rule. Two classes, so these win over the two-column rules. */
+.single .workspace {
+  grid-template-columns: minmax(0, 1fr);
+}
+.single .workspace-canvas {
+  border-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* A class-level transition beats the universal rule in base.css, as for the document drawer. */
+  .workspace {
+    --drawer-duration: 0ms;
+  }
+}

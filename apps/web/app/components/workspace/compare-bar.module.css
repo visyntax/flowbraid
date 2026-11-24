@@ -1,0 +1,47 @@
+/* The comparison bar: a white box like the dock and the tool hint, right above the dock
+   (mode-dock.module.css places the notices). */
+.region {
+  display: flex;
+  justify-content: center;
+}
+/* While empty, the region takes back the gap the dock area leaves around it, as the tool hint's
+   does (tool-hint.module.css). */
+.region:empty {
+  margin-top: -0.5rem;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem 0.75rem;
+  max-width: min(40rem, calc(100vw - 2rem));
+  padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  box-shadow: 0 6px 20px rgb(41 37 36 / 0.14);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.title {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.625rem;
+  margin: 0;
+  color: var(--ink-secondary);
+}
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+.end {
+  flex: none;
+}

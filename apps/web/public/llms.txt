@@ -1,0 +1,25 @@
+# Flowbraid
+
+> Flowbraid records the flow between services, message channels and data stores as a graph: which applications publish to which topics and queues, who subscribes, which applications write to and read from which data stores, which send requests to which, and what influences what.
+
+A Flowbraid document is one JSON object with `"format": "flowbraid"` and `"version": 1`. Before writing one, read the format specification below: it lists every property, the direction of each relationship, the validation the app runs, how to change an existing document, and a complete example.
+
+Give the user the document's JSON in one code block. For a new document, if you can run code, also give a share link to the share page (`/share#deflate=…`), made and checked as the specification describes. Without a code tool, or when you changed a document the user gave you, give the JSON alone.
+
+The pages are static HTML in English, with a Korean mirror under `/ko`. The workspace runs in the browser and keeps the user's documents in that browser only.
+
+## Docs
+
+- [Flowbraid document format](/flowbraid-format.md): The specification for writing documents, in Markdown. Read it before writing or changing a document.
+- [Guide](/guide): The same format for people, with figures, and how to use the canvas and share links. In Korean: [/ko/guide](/ko/guide).
+
+## Pages
+
+- [Samples](/samples): Sample documents drawn as graphs, each with a text summary
+- [Workspace](/app): Where the user reads and edits their documents on the canvas and in code; needs JavaScript
+- [Share page](/share): Opens the document a share link carries, view-only, with "Copy to my workspace"
+
+## Optional
+
+- [Home](/): What Flowbraid records, with links to the workspace and the guide
+- [Korean home](/ko)

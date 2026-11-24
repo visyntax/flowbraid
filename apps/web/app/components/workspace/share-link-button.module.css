@@ -1,0 +1,14 @@
+/* The sentence of a long, refused or failed "Copy share link": a line across the top of the
+   panel's body, right under the head's rule, that stays in view while the body scrolls. */
+.line {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0.625rem 1.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--surface-canvas);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}

@@ -1,0 +1,267 @@
+/* Level 3: the document panel showing the selected element. */
+.element-header {
+  padding: 1.25rem 1.25rem 0;
+}
+.element-header h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.element-header h2:focus-visible {
+  outline-offset: 2px;
+}
+.element-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+.element-label {
+  margin: 0 0 0.5rem;
+  font-weight: 500;
+}
+.element-id {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+/* The boundary an application or a data store belongs to, or the cluster a channel belongs to, as
+   the id is shown: a label, then the group's color and name on a button that selects it. */
+.element-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+.group-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.group-link:hover {
+  text-decoration-color: currentColor;
+}
+.element-id code {
+  font-family: var(--font-mono);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.element-description {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+}
+.element-body {
+  overflow-wrap: anywhere;
+}
+.element-section {
+  margin: 0 0 1.5rem;
+}
+.element-section h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+/* The notes, snippets and links headings lead with the glyphs the peek's corner pill shows. */
+.section-glyph {
+  display: inline-block;
+  margin-right: 0.375rem;
+  vertical-align: -0.1875rem;
+}
+.element-issues {
+  margin: 0 0 1.5rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--ink);
+  border-radius: 0.5rem;
+  background: var(--surface-canvas);
+}
+.element-issues h3 {
+  margin: 0 0 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.element-issues ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+.element-issues li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.relation-group + .relation-group {
+  margin-top: 0.75rem;
+}
+.relation-group h4 {
+  margin: 0 0 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+.relation-count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.relation-list {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.relation-item {
+  display: grid;
+  gap: 0.125rem;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.5rem;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+.relation-item:hover:enabled {
+  border-color: var(--border-strong);
+  background: var(--surface-canvas);
+}
+.relation-item:disabled {
+  cursor: default;
+}
+.relation-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+.relation-kind {
+  font-weight: 600;
+}
+.relation-meta {
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+.relation-events {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+}
+.element-events {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.element-events li {
+  padding: 0 0.375rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.375rem;
+}
+.element-notes {
+  margin: 0;
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+}
+.snippet {
+  margin: 0 0 0.75rem;
+}
+.snippet figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--ink-secondary);
+}
+.snippet-language {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.link-list {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+.link-list a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.link-url {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+.element-metadata {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+.element-metadata > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.element-metadata dt {
+  color: var(--ink-secondary);
+}
+.element-metadata dd {
+  margin: 0;
+}
+.element-metadata code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+/* A list value: bullets tell its items apart when they wrap in the narrow column. */
+.element-metadata ul {
+  margin: 0;
+  padding-left: 1.125rem;
+  list-style: disc;
+}
+.issue-glyph {
+  margin-top: 0.25rem;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}

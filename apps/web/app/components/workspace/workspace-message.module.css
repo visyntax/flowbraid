@@ -1,0 +1,46 @@
+/* A message in the middle of the canvas box, where a document would be. */
+.message,
+.script-message {
+  max-width: 26rem;
+  margin: auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+.message h2,
+.script-message h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.message p,
+.script-message p {
+  margin: 0 0 1.25rem;
+  color: var(--ink-secondary);
+}
+/* The ways to start, side by side and wrapping when narrow. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+/* The list title row's glyphs, in the button's text color. */
+.actions svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* The static page renders the workspace before it has read the browser's storage; only without
+   scripts does that state need to explain itself. */
+.script-message {
+  display: none;
+}
+@media (scripting: none) {
+  .script-message {
+    display: block;
+  }
+}

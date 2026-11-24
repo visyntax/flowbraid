@@ -1,0 +1,36 @@
+{
+  "name": "flowbraid-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "cd apps/web && react-router dev",
+    "build": "cd apps/web && react-router build",
+    "preview": "node scripts/preview.mjs",
+    "typecheck": "react-router typegen apps/web && tsc --project apps/web/tsconfig.json --noEmit && tsc --project packages/core/tsconfig.json --noEmit && tsc --project tsconfig.json --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "test": "vitest run && node --test scripts/check-css-modules.test.mjs scripts/check-ssg.test.mjs",
+    "test:watch": "vitest",
+    "check": "npm run typecheck && npm run lint && npm run check:colors && npm run check:css-modules && npm run test && npm run build && npm run check:ssg",
+    "check:colors": "node scripts/check-colors.mjs",
+    "check:ssg": "node scripts/check-ssg.mjs",
+    "check:css-modules": "node scripts/check-css-modules.mjs"
+  },
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.5",
+    "@types/node": "24.13.3",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vitest": "5.0.5"
+  }
+}

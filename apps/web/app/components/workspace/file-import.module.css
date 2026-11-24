@@ -1,0 +1,58 @@
+/* The dialog that says why a file was not imported: the delete confirmation's box, a little wider
+   for the places that break the format. */
+.dialog {
+  /* Preflight's margin reset would pin the modal to the top-left corner. */
+  margin: auto;
+  max-width: min(30rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  color: var(--ink);
+  box-shadow: 0 12px 32px rgb(41 37 36 / 0.2);
+}
+.dialog::backdrop {
+  background: rgb(41 37 36 / 0.32);
+}
+.dialog h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.dialog p {
+  margin: 0 0 0.75rem;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+/* The file's name, as the file system shows it. */
+.dialog .file {
+  margin-bottom: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+.places {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 0 0.75rem;
+  padding-left: 1.125rem;
+  font-size: 0.875rem;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+.places code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink);
+}
+.dialog .more {
+  margin-top: -0.5rem;
+  font-size: 0.875rem;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
