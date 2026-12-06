@@ -41,7 +41,7 @@ Some changes have to update several places in the same pull request.
 
 ## Validation
 
-Run the complete local check before you submit a pull request:
+Before you submit a pull request, run the complete local check if you can:
 
 ```sh
 npm run check
@@ -51,12 +51,14 @@ It runs the type checks (React Router type generation, then TypeScript for the w
 
 `npm run test:watch` runs Vitest in watch mode for both packages; add `-- --project flowbraid` or `-- --project flowbraid-web` to watch one. Layout, pointer and keyboard behavior also need a check in a browser: [browser checks](docs/browser-checks.md) lists what to look at.
 
-## Pull requests and commits
+## Issues, pull requests and commits
 
+- Questions, ideas, opinions and bug reports are all welcome as issues, in any form. For a bug, the steps that reproduce it, what you expected and what happened instead help the most.
+- English is preferred, but you may write in any language.
 - Keep each change focused, and avoid unrelated formatting or churn in generated files.
 - Add or update the tests that cover the change.
-- In the pull request, describe the behavior after the change and the checks you ran.
-- Write commit subjects in English as concise imperative phrases, without Conventional Commit prefixes and without a final period. For a substantial change, add a blank line followed by short `-` bullets covering behavior, verification and documentation.
+- In the pull request, describe the behavior after the change and the checks you ran. The [template](.github/PULL_REQUEST_TEMPLATE.md) shows what else helps a review.
+- If you can, write commit subjects in English as concise imperative phrases, without Conventional Commit prefixes and without a final period.
 
 ## Contribution license
 

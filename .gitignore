@@ -21,8 +21,10 @@ coverage/
 .vscode/
 
 # Local AI tooling (Codex and Claude)
+.agents/
 .codex/
 .claude/
+CLAUDE.local.md
 
 # Logs
 *.log

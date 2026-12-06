@@ -31,6 +31,7 @@
 
 - Applicable explicit instructions are requirements. Do not change a task's scope, inputs, outputs or document structure to avoid an approval, a user choice, a check or a threshold.
 - Plans, summaries, assumptions or efficiency criteria you make during the work cannot relax explicit instructions. When they conflict, drop the derived judgment and follow the original instruction.
+- When an instruction does not seem to fit the situation, or a better approach needs an exception, tell the user the reason and the alternative before acting, and wait for the answer. Do not deviate silently.
 
 ## Deletion approval
 
@@ -67,10 +68,21 @@
 
 - Run `npm run check` after changes. Report only the checks you actually ran.
 
+## Branches and GitHub
+
+- Work on a branch and bring it into `main` through a pull request. Commit to `main` directly only when the user says so, and leave merging to the user.
+- Name branches `<type>/issue-<number>`, or `<type>/<short-kebab-slug>` when there is no issue, in lowercase: `feat/issue-12`. The types are `feat` (features and UI improvements), `fix` (bug fixes), `refactor` (restructuring that keeps the behavior, including performance work), `docs` (documentation only) and `chore` (maintenance outside production code). Only branch names carry a type.
+- The repository is public. Get the user's approval for each push and each change on GitHub: a pull request, an issue, a comment, a release or a setting. An approval covers that one action and not the next.
+- Write issues, pull requests and comments in English. Keep each paragraph and list item on one line, so that the edit history shows only what changed.
+- Write commands as the repository does (`npm run check`), without paths from your computer, and point only to what every reader can open.
+- An issue describes the problem, the desired result and how to tell that it is done. Leave files, functions and steps open, unless the exact text, format or behavior is itself the requirement. When the requirement changes, update the body and give the reason in a comment.
+- Start a pull request from the [template](.github/PULL_REQUEST_TEMPLATE.md), and title it like a commit subject. Describe the behavior after the change, the decisions a reviewer needs to know and the checks you actually ran, and update the description when later commits change the result.
+- After a push to a pull request, check the CI result and report it.
+
 ## Commit messages
 
 - Write the subject and the body in English. The subject is a concise imperative phrase that summarizes the change. Do not use Conventional Commit prefixes such as `feat:` or `fix:` unless the user explicitly asks for them.
 - Do not end the subject with a period. When a compound subject needs a separator, follow the convention in the existing history.
 - A small, self-evident change may have only a subject. For a large change or one that spans several files, add a blank line and a short `-` list of the important behavior, verification and documentation changes.
 - Describe the behavior and the result after the change rather than listing the implementation steps in order. Record only the verification actually performed.
-- Do not invent trailers such as `Co-Authored-By`. Add only information that actually applies.
+- Do not add trailers or generated-by lines, such as `Co-Authored-By` for an AI tool, to commits or pull requests, even when a tool adds them by default.

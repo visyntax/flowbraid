@@ -81,7 +81,7 @@ apps/web/         web app `flowbraid-web`: React Router + Vite
                              copying the rules for AI
   public/         static files copied as is into the build: llms.txt and the model-facing format spec
   test/           Vitest tests: graph/, guide/, home/, public/, routing/, samples/, ui/, workspace/
-.github/          CI workflow: npm ci and npm run check
+.github/          CI workflow (npm ci and npm run check), pull request template
 docker/           Docker image for deployment and the nginx configuration
 docs/             architecture, document format, design guide, browser checks
 scripts/          checks of the static output, color contrast and CSS Modules; local preview
