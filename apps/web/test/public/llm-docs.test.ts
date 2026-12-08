@@ -41,7 +41,6 @@ const severities = {
   "unsupported-version": "error",
   "empty-value": "error",
   "duplicate-id": "error",
-  invalid: "error",
   "unknown-node": "error",
   "self-loop": "error",
   "unknown-boundary": "error",

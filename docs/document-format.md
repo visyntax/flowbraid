@@ -324,7 +324,7 @@ Validation has three levels: structure, references and meaning. Structural error
 | A required string is empty, or `events` is an empty array or holds an empty string | `empty-value` |
 | Two Nodes, two Edges, two boundaries or two clusters share an `id` | `duplicate-id` |
 
-The required string properties (`id`, `name`, `from`, `to`, `code`, `url`) must not be empty: an empty ID cannot serve as a reference, and an empty name cannot be displayed. A structural error that the table does not list is reported with the code `invalid`.
+The required string properties (`id`, `name`, `from`, `to`, `code`, `url`) must not be empty: an empty ID cannot serve as a reference, and an empty name cannot be displayed.
 
 ### Reference errors
 

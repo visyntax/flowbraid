@@ -237,7 +237,6 @@ const en = {
   issueInvalidType: "Must be of type {{expected}}.",
   issueInvalidValue: "Must be one of {{expected}}.",
   issueEmptyValue: "Must not be empty.",
-  issueInvalid: "Does not follow the document format.",
   issueUnsupportedVersion:
     "Version {{version}} is not supported. Supported versions: {{supported}}.",
   issueDuplicateNodeId: 'Another node already uses the ID "{{id}}".',
@@ -670,7 +669,6 @@ const ko = {
   issueInvalidType: "{{expected}} 타입이어야 합니다.",
   issueInvalidValue: "{{expected}} 중 하나여야 합니다.",
   issueEmptyValue: "비어 있을 수 없습니다.",
-  issueInvalid: "문서 형식에 맞지 않습니다.",
   issueUnsupportedVersion:
     "버전 {{version}}은(는) 지원하지 않습니다. 지원하는 버전: {{supported}}.",
   issueDuplicateNodeId: '다른 노드가 이미 ID "{{id}}"을(를) 씁니다.',

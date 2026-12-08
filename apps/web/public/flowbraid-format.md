@@ -192,7 +192,6 @@ The app checks a document when it is saved, imported or opened from a link, in t
 | `unsupported-version` | error | `version` is not `1` |
 | `empty-value` | error | A required string is empty, or `events` is empty or holds an empty name |
 | `duplicate-id` | error | Two nodes, two edges, two boundaries or two clusters share an id |
-| `invalid` | error | Any other structure error |
 | `unknown-node` | error | An edge's `from` or `to` is not the id of a node |
 | `self-loop` | error | An edge other than `influence` starts and ends at the same node |
 | `unknown-boundary` | error | A node's `boundary` is not the id of a boundary |

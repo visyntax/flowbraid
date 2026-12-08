@@ -41,8 +41,6 @@ export function issueText(issue: ValidationIssue, t: TFunction): string {
       });
     case "empty-value":
       return t("issueEmptyValue");
-    case "invalid":
-      return t("issueInvalid");
     case "unsupported-version":
       return t("issueUnsupportedVersion", {
         version: issue.version,

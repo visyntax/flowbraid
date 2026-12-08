@@ -67,7 +67,7 @@ describe("issueText", () => {
     );
   });
 
-  it("translates duplicate edge ids and other structure errors", async () => {
+  it("translates duplicate edge ids", async () => {
     const ko = await translator("ko");
     const duplicate = {
       severity: "error",
@@ -78,13 +78,6 @@ describe("issueText", () => {
       message: 'Duplicate edge id "e".',
     } as const;
     expect(issueText(duplicate, ko)).toBe('다른 연결선이 이미 ID "e"을(를) 씁니다.');
-    const other = {
-      severity: "error",
-      code: "invalid",
-      path: [],
-      message: "Invalid input",
-    } as const;
-    expect(issueText(other, ko)).toBe("문서 형식에 맞지 않습니다.");
   });
 
   it("names the kinds at an endpoint pattern's ends", async () => {
