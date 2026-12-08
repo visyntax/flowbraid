@@ -8,9 +8,8 @@ import styles from "./share-message.module.css";
 export type ShareFailure = DocumentLinkFailure | ImportFailure;
 
 /**
- * The link's own failures, and a link that holds no JSON, which the file import's sentence would
- * call a file. A broken link or one that is not JSON was most likely cut off or changed on the
- * way, so those two also ask for the whole link.
+ * The link's own failures, and a link that holds no JSON. A broken link or one that is not JSON
+ * was most likely cut off or changed on the way, so those two also ask for the whole link.
  */
 const linkText = {
   broken: { text: "shareLinkBroken", hint: true },

@@ -63,10 +63,8 @@
   }
 }
 
-/* Below 480px the three page links, the language switch and the wordmark no longer fit on two rows
-   as they wrap by themselves. The language switch joins the wordmark's row and the page links take
-   the second row, so the header always has two rows. Tab order stays wordmark, page links,
-   language. */
+/* Below 480px the language switch joins the wordmark's row and the page links take the second row,
+   so the header always has two rows. Tab order stays wordmark, page links, language. */
 @media (width < 480px) {
   .app-header-tools {
     display: contents;

@@ -622,7 +622,7 @@ const en: GuideContent = {
             text: "Under the channel's name, a square of the cluster's color and the cluster's name, cut at the card's edge when it is long.",
           },
         },
-        note: "A cluster draws no region: channels sit between applications, so a region would cut across the boundaries. The square and the name under a channel's name look different from a boundary member's band even in the same color.",
+        note: "A cluster draws no region. The square and the name under a channel's name look different from a boundary member's band even in the same color.",
       },
       peek: {
         where: "Rest the pointer on a channel in the cluster or focus it with the keyboard.",
@@ -680,7 +680,7 @@ const en: GuideContent = {
       },
       {
         title: "Copy it to your workspace",
-        text: "Press “Copy to my workspace” at the top of the share page. The document is added to your workspace in this browser as a new document and opens there; pressing it again adds another copy. In a frame the button opens a new tab, because a page inside another site's frame keeps its storage apart from the workspace you open yourself. Outside a frame, a window smaller than the workspace needs, such as a phone's, has no button, since the workspace would show only its notice there. When the copy cannot be made, the page says why.",
+        text: "Press “Copy to my workspace” at the top of the share page. The document is added to your workspace in this browser as a new document and opens there; pressing it again adds another copy. In a frame the button opens a new tab, because a page inside another site's frame keeps its storage apart from the workspace you open yourself. Outside a frame, a window smaller than the workspace needs, such as a phone's, has no button. When the copy cannot be made, the page says why.",
       },
       {
         title: "Embed it",
@@ -1138,7 +1138,7 @@ const ko: GuideContent = {
             text: "채널 이름 아래에 클러스터 색 네모와 클러스터 이름을 적습니다. 이름이 길면 카드 가장자리에서 자릅니다.",
           },
         },
-        note: "클러스터는 영역을 그리지 않습니다. 채널은 애플리케이션 사이사이에 놓이므로 영역을 그리면 경계를 가로지르게 됩니다. 채널 이름 아래의 네모와 이름은 같은 색이어도 경계 구성원의 띠와 모양이 다릅니다.",
+        note: "클러스터는 영역을 그리지 않습니다. 채널 이름 아래의 네모와 이름은 같은 색이어도 경계 구성원의 띠와 모양이 다릅니다.",
       },
       peek: {
         where: "클러스터에 속한 채널에 마우스를 잠시 올리거나 키보드로 포커스합니다.",
@@ -1194,7 +1194,7 @@ const ko: GuideContent = {
       },
       {
         title: "내 작업 공간으로 가져오기",
-        text: "공유 페이지 위쪽의 “내 작업 공간으로 가져오기”를 누르면 문서가 이 브라우저의 내 작업 공간에 새 문서로 추가되어 열립니다. 다시 누르면 사본이 하나 더 생깁니다. 프레임 안에서는 이 버튼이 새 탭을 엽니다. 다른 사이트의 프레임 안에서 쓰는 저장소는 직접 연 작업 공간과 따로 나뉘기 때문입니다. 프레임 밖에서는 휴대폰처럼 작업 공간이 쓰기에 작은 창이면 버튼이 없습니다. 그 크기의 작업 공간에는 안내만 보이기 때문입니다. 가져오지 못하면 그 이유를 알려 줍니다.",
+        text: "공유 페이지 위쪽의 “내 작업 공간으로 가져오기”를 누르면 문서가 이 브라우저의 내 작업 공간에 새 문서로 추가되어 열립니다. 다시 누르면 사본이 하나 더 생깁니다. 프레임 안에서는 이 버튼이 새 탭을 엽니다. 다른 사이트의 프레임 안에서 쓰는 저장소는 직접 연 작업 공간과 따로 나뉘기 때문입니다. 프레임 밖에서는 휴대폰처럼 작업 공간을 쓰기에는 작은 창이면 버튼이 없습니다. 가져오지 못하면 그 이유를 알려 줍니다.",
       },
       {
         title: "삽입",

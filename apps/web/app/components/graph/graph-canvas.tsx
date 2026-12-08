@@ -818,7 +818,7 @@ function InteractiveGraph({
  * Renders a text placeholder on the server and on the first client render, then switches to
  * React Flow after mount whenever the canvas element itself is at least `minWidth` wide:
  * MIN_CANVAS_WIDTH, unless the page's frame supports small screens, as the share page's does.
- * The element is measured rather than the viewport, so a column or an iframe follows the same rule.
+ * The same width threshold applies in a column or an iframe.
  */
 export function GraphCanvas({
   minWidth = MIN_CANVAS_WIDTH,

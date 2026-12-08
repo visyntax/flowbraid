@@ -15,8 +15,8 @@ type Point = { x: number; y: number };
 
 /**
  * Card boxes as the canvas lays them out at the default font size, with the name on one line. The
- * figure computes its lines and regions from these instead of measuring the cards, so that the
- * prerendered page draws them where the cards are. The cards keep their natural height.
+ * figure computes its lines and regions from these, so that the prerendered page draws them where
+ * the cards are. The cards keep their natural height.
  */
 const CARD_SIZES: Partial<Record<NodeType, readonly [width: number, height: number]>> = {
   app: [224, 87],

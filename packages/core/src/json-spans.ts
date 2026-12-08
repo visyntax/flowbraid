@@ -63,8 +63,8 @@ type Container = {
 
 /**
  * Reads `text` as JSON. It takes and refuses the texts `JSON.parse` does, but keeps where each
- * value is instead of the values. Objects and arrays still open are kept in a list instead of
- * recursion, so a text nested as deeply as `JSON.parse` takes is read too.
+ * value is instead of the values. Objects and arrays still open are kept in a list, so a text
+ * nested as deeply as `JSON.parse` takes is read too.
  */
 export function readJsonSpans(text: string): JsonReading {
   let at = 0;

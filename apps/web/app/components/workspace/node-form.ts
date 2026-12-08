@@ -227,9 +227,8 @@ export type DraftErrors = {
  * or id, an id another node has, or a new boundary or cluster without a name. `editing` is the id
  * of the node the draft started from, or undefined for a new node. The id is checked as `savedId`
  * saves it, so an untouched one never blocks. Only the modal's own fields count, so problems the
- * document already had elsewhere never block saving. Ids are checked here rather than through
- * validation, which reports a duplicate on the later of the two nodes, not necessarily the edited
- * one.
+ * document already had elsewhere never block saving. Ids are checked here, since validation
+ * reports a duplicate on the later of the two nodes, not necessarily the edited one.
  */
 export function draftErrors(
   doc: FlowDocument,

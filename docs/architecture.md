@@ -58,7 +58,7 @@ How the styles are split and loaded is in the design guide's [Where styles live]
 
 ### JSON positions
 
-- `readJsonSpans` accepts and rejects the same text as `JSON.parse`, but returns where each value is in the text instead of the value: its start and end, where a property's key starts, and the children of objects and arrays. It follows open objects and arrays with a list instead of recursion, so it reads any depth that `JSON.parse` accepts. A key that appears twice takes the last value, as in `JSON.parse`.
+- `readJsonSpans` accepts and rejects the same text as `JSON.parse`, but returns where each value is in the text instead of the value: its start and end, where a property's key starts, and the children of objects and arrays. It follows open objects and arrays with a list, so it reads any depth that `JSON.parse` accepts. A key that appears twice takes the last value, as in `JSON.parse`.
 - For rejected text it returns where reading stopped (the first character that cannot continue, or the text's length if the text ended early) and what had to come there, one of the cases the code dialog puts into words ([Code editing](./design-guide.md#code-editing) in the design guide).
 - `spanAt` finds the value at an issue's path or else the closest value on the way (for a missing property, its object), and `textPosition` gives the line and column counted from 1, in UTF-16 units. The code dialog uses them to show where a problem is.
 

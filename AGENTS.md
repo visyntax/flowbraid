@@ -20,6 +20,10 @@
 - Remove the conditions, branches, parameters, state and names that the changed spec makes meaningless, together with sentences that deny or contrast the removed rule. Search for the old rule's names, numbers and concepts to find what is left.
 - Change history belongs in Git.
 
+## Writing
+
+- Instructions, documents, code comments, issue and pull request bodies, and commit messages are complete final versions, written as if their content had been intended from the start. Do not mention earlier drafts or rejected alternatives, or why they were dropped.
+
 ## Shared and personal instructions
 
 - Shared working instructions live in this file. `CLAUDE.md` points to this file and does not repeat its rules.
