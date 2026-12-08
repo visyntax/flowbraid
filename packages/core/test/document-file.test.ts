@@ -20,7 +20,7 @@ function ordersDocument(overrides: Record<string, unknown> = {}): Record<string,
   };
 }
 
-// Unknown properties in among the known ones, and properties out of schema order.
+// Unknown properties in among the known ones, and properties out of the format's order.
 const extendedText = fileText({
   name: "Orders",
   "x-owner": "team-commerce",

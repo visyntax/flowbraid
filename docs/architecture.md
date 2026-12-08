@@ -20,7 +20,7 @@ Flowbraid is a web app for recording and understanding the flow between applicat
   - Tests run once from the root: `vitest run` runs the projects in the root `vitest.config.ts`, named after their packages (`--project flowbraid` or `--project flowbraid-web` runs one), and the Node tests of `scripts/` follow.
 - `packages/core`: the core package `flowbraid`, private until it is published to npm. It holds the document model ([Core package](#core-package)).
   - Its `exports` points at the TypeScript source (`src/index.ts`), so the web app, Vite, Vitest and `tsc` read it without a build step.
-  - Its only runtime dependency is zod. It does not depend on the DOM or React, and it cannot reach `flowbraid-web` by package name, so it does not import the web app.
+  - It has no runtime dependencies. It does not depend on the DOM or React, and it cannot reach `flowbraid-web` by package name, so it does not import the web app.
   - Its `tsconfig.json` sets `types: ["node"]`, because the link code and its tests use web APIs that Node also provides, together with `node:crypto` and `node:zlib`.
 - `apps/web`: the web app package `flowbraid-web` (private), built with React Router Framework Mode, Vite, React, React Flow, dagre, i18next and Tailwind CSS. It is the Vite root and has its own `package.json` with the app's dependencies, including `flowbraid`, which npm links to `packages/core`. Its code is in `apps/web/app`, mapped under [Presentation layer](#presentation-layer).
 - `apps/web/public`: static files copied as they are into the build output: `llms.txt` and the format specification that models read (see [Static rendering](#static-rendering)).
@@ -38,22 +38,24 @@ How the styles are split and loaded is in the design guide's [Where styles live]
 
 `packages/core` implements the [document format](./document-format.md). Its entry point is `packages/core/src/index.ts`, and the web app imports it only by the package name, `flowbraid`.
 
-- `document.ts`: the zod schemas, the types derived from them, and the format's constants, such as the versions, the node and edge types, the document statuses and their default, the palette, the boundary and cluster kinds (groups in the code) and the recommended ID pattern and platforms. It is the one place for these rules:
+- `document.ts`: the document types and the format's constants, such as the versions, the node and edge types, the document statuses and their default, the palette, the boundary and cluster kinds (groups in the code) and the recommended ID pattern and platforms. It is the one place for these rules:
+  - The property lists (`documentProperties`, `nodeProperties`, `edgeProperties`, `groupProperties`, `snippetProperties`, `linkProperties`, `positionProperties`): the properties the format defines for each kind of object, in the format's order. The structure check walks them, comparison and document edits follow their order, and the web app tells the format's properties from others by them.
   - `carriesEvents`: which edge types record events, that is the message types. The semantic check `non-message-events` uses it, and so does every place in the web app that decides whether to show events.
   - `paletteColors`: the palette of boundary and cluster `color`, in the order in which the canvas gives colors, per kind, to boundaries and clusters without one ([Boundaries](./design-guide.md#boundaries) and [Clusters](./design-guide.md#clusters) in the design guide).
-  - `isMetadataValue`: the rule for one metadata value. The structure check uses it for `__proto__` keys, and the metadata fields for every value.
+  - `isMetadataValue`: the rule for one metadata value. The structure check and the metadata fields use it for every value.
   - `endpointPatterns`: the normal ends of each edge type ([Connection rules](#connection-rules)).
 - `validate.ts` and `issues.ts`: validation and its issues. `json-spans.ts`: where values are in JSON text.
 - `edit.ts`: edits, suggested IDs and the connection checks. `compare.ts`: what differs between two documents.
 - `document-file.ts` and `document-link.ts`: the file format and share links, in the core so that a server or a CLI can read the same files and links. Their rules are under [JSON files](#json-files) and [Share links](#share-links), with the workspace code that uses them. The browser download stays in the web app's `components/workspace/document-file.ts`.
 
-### Schemas and validation
+### Types and validation
 
-- The structure check uses zod so that the schemas and the types derived from them are managed in one place and unknown properties pass through unchanged; the types include index signatures for those properties.
+- The document types are written out in `document.ts`, with index signatures for the properties the format does not define, which pass the structure check unchanged. A type test checks that each property list names exactly the properties of its type.
 - `parseDocument` validates JSON text and `validateDocument` a parsed value; both return `{ document, issues, valid }`. The three stages, structure, references and semantics, also have their own functions (`validateStructure`, `validateReferences`, `validateSemantics`). When the structure is valid, `document` is returned even with reference errors, and `valid` only says whether there are errors.
-- `document` is the validated input value itself. The schemas have no rules that change values, so instead of the copy zod makes, which lists the properties again in schema order and moves unknown properties to the end, validation returns the input as it is and keeps its property order.
-- zod issues become the format document's codes. A missing required property is told apart as `missing-property` by looking at the actual input value. Metadata values are the format's only union, so zod's `invalid_union` at a metadata key becomes `invalid-type` (expected `string | string[]`). Version support and duplicate IDs are separate checks.
-- zod's record skips the `__proto__` key, but `JSON.parse` keeps it as an own property and validation uses the input value as it is. So a `__proto__` value in the metadata of the document, a node, an edge, a boundary or a cluster is checked separately with `isMetadataValue` and gets the same `invalid-type`.
+- `document` is the validated input value itself. Validation changes no value, so the document keeps its property order and the properties the format does not define.
+- The structure check reports every value that fails, in the order of its walk: an object's properties in the format's order, and a list's items and a metadata object's keys in their own order. Version support and duplicate IDs are checked after the walk.
+- The walk gives a failing value one issue: an absent required property is `missing-property`, a `format`, `status` or `type` outside its allowed values is `invalid-value` whatever its type, any other value of the wrong type is `invalid-type`, and only a value of the expected type is checked for emptiness (`empty-value`). A metadata value that is neither a string nor a list of strings is `invalid-type` at its key, with `string | string[]` expected.
+- Metadata keys are read as own properties, so the key `__proto__`, which `JSON.parse` keeps as an own property, is checked like any other.
 - Issues are a union discriminated by `code`, each with a `severity`, a `path`, an English `message` and per-code details. Screen text is translated from the code, the path and the details: `issueText` in the web app's `components/graph/issues.ts` makes the one-line text for every code, and the English `message` never stands in for it, so the type check fails when a new code has no text.
 
 ### JSON positions
@@ -92,7 +94,7 @@ How the styles are split and loaded is in the design guide's [Where styles live]
 
 - `compareDocuments` returns what differs between two documents that pass the structure check. The workspace uses it to compare a document with a snapshot or another document, on the canvas, in the compare bar and in the panel's comparison list.
 - Nodes, edges, boundaries and clusters are paired by ID within each kind: an ID only in the later document is added (`added`), one only in the earlier document removed (`removed`), and one in both with at least one different property changed (`changed`). So changing an ID comes out as a removal and an addition. Each list runs added, removed, changed; added and changed follow the later document's order, and removed the earlier document's. The document's own properties come separately.
-- A changed property is the property name and the two values, `undefined` on a side that lacks it. The properties the format defines come first in schema order, then properties outside the format in the later document's key order, then keys only the earlier document has.
+- A changed property is the property name and the two values, `undefined` on a side that lacks it. The properties the format defines come first in the format's order, then properties outside the format in the later document's key order, then keys only the earlier document has.
 - The pairing `id`, the presentation properties (node `position`, boundary and cluster `color`) and the document's four lists are not compared. So when the first edit records the automatic layout's positions, no difference appears.
 - The document `status` (`applied`) and node `external` (`false`) have defaults set by the format: missing and the default count as the same value, and the changed values show the default too. Every other value counts as written, so a missing list and an empty list differ, and so do a missing value and `null`.
 - `tags` and `events` are compared as sets, ignoring order and duplicates; snippets, links and list values in metadata are compared including order. Objects are equal when they have the same properties and values, whatever the key order.

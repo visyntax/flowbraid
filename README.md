@@ -63,8 +63,8 @@ npm run preview
 ## Repository layout
 
 ```text
-packages/core/    core package `flowbraid`: document types, zod schema, validation, editing,
-                  comparison, JSON source positions, file format, share-link encoding
+packages/core/    core package `flowbraid`: document types, validation, editing, comparison,
+                  JSON source positions, file format, share-link encoding
   src/            source; the package exports src/index.ts directly, without a build step
   test/           Vitest tests, with frozen copies of the public samples in test/fixtures/
 apps/web/         web app `flowbraid-web`: React Router + Vite
@@ -87,7 +87,7 @@ docs/             architecture, document format, design guide, browser checks
 scripts/          checks of the static output, color contrast and CSS Modules; local preview
 ```
 
-The app uses React 19, React Router 8, TypeScript, React Flow 12, dagre, i18next, Tailwind CSS 4 and zod, with Vitest and Biome for checks. The repository is an npm workspace (`packages/*`, `apps/*`) with one lockfile at the root, and the npm scripts run from the root. The core depends only on zod, the root holds the tools that check the whole repository, and the web app holds the rest of the dependencies. The web app imports the core by its package name, `flowbraid`, and the core never imports the web app.
+The app uses React 19, React Router 8, TypeScript, React Flow 12, dagre, i18next and Tailwind CSS 4, with Vitest and Biome for checks. The repository is an npm workspace (`packages/*`, `apps/*`) with one lockfile at the root, and the npm scripts run from the root. The core has no runtime dependencies, the root holds the tools that check the whole repository, and the web app holds the rest of the dependencies. The web app imports the core by its package name, `flowbraid`, and the core never imports the web app.
 
 ## Static deployment
 

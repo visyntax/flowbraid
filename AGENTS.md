@@ -3,7 +3,7 @@
 ## Scope
 
 - Flowbraid is a web app that draws the flow between services, message channels and data stores as a graph.
-- The repository is an npm workspace with two packages. `packages/core` is the core package `flowbraid`: the document types, schema, validation, editing, comparison, the JSON file format and the share-link encoding. `apps/web` is the web app `flowbraid-web`: the canvas, the editing screens, the pages and browser storage.
+- The repository is an npm workspace with two packages. `packages/core` is the core package `flowbraid`: the document types, validation, editing, comparison, the JSON file format and the share-link encoding. `apps/web` is the web app `flowbraid-web`: the canvas, the editing screens, the pages and browser storage.
 - Keep the document model separate from presentation. The document format follows `docs/document-format.md`, and its model and validation live in `packages/core`. Code that a server or a command-line tool would also need belongs in the core; UI, React, React Flow and browser-only code stay in the web app.
 - The core runs in both modern browsers and Node.js and never imports the web app. The web app imports the core by its package name (`flowbraid`), never by a relative path into `packages/core`.
 - Until there is a released version or document format to support, do not add legacy readers, migrations or compatibility aliases in advance.
@@ -47,7 +47,7 @@
 
 - Use the Node.js and npm versions that the `engines` field of the root `package.json` allows.
 - npm is the package manager. Keep the single root `package-lock.json` for all workspaces, and do not install dependencies with another package manager or create another lockfile.
-- Declare each dependency in the workspace that uses it: the core's runtime dependency (zod) in `packages/core`, the tools that check the whole repository (Biome, TypeScript, Vitest and the Vite it runs on, `@types/node`) in the root, and everything else in `apps/web`. Keep Vite at the same version in the root and in `apps/web` so that npm installs one copy.
+- Declare each dependency in the workspace that uses it: a runtime dependency of the core in `packages/core`, the tools that check the whole repository (Biome, TypeScript, Vitest and the Vite it runs on, `@types/node`) in the root, and everything else in `apps/web`. Keep Vite at the same version in the root and in `apps/web` so that npm installs one copy.
 - Do not install or reinstall dependencies only to run a build, lint or type check. If the existing `node_modules` works, use the project's npm scripts first.
 - If dependencies are missing or unusable, first find the cause and the install scope needed. The deletion-approval rule also applies to anything an install deletes.
 

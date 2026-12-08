@@ -6,7 +6,7 @@ Thank you for helping improve Flowbraid.
 
 Flowbraid is a web app that records the flow between services, message channels and data stores as a JSON document and draws it as a graph. The repository holds two packages:
 
-- `packages/core` (`flowbraid`): the types, schema, validation, editing and comparison of the document format, the JSON file format and the share-link encoding. It runs in browsers and in Node.js, and it never imports the web app.
+- `packages/core` (`flowbraid`): the types, validation, editing and comparison of the document format, the JSON file format and the share-link encoding. It runs in browsers and in Node.js, and it never imports the web app.
 - `apps/web` (`flowbraid-web`): the canvas, the editing screens, the pages and browser storage. It imports the core by its package name.
 
 There is no server and no account: documents stay in the user's browser. The [architecture](docs/architecture.md) explains how the parts fit together.
@@ -26,7 +26,7 @@ npm run dev
 
 The development server runs at `http://127.0.0.1:5184`. After a build, `npm run preview` serves the build output at `http://127.0.0.1:4184`.
 
-Declare a dependency in the workspace that uses it: the core's runtime dependency in `packages/core`, the tools that check the whole repository (Biome, TypeScript, Vitest and Vite, `@types/node`) in the root, and everything else in `apps/web`. Keep Vite at the same version in the root and in `apps/web`.
+Declare a dependency in the workspace that uses it: a runtime dependency of the core in `packages/core`, the tools that check the whole repository (Biome, TypeScript, Vitest and Vite, `@types/node`) in the root, and everything else in `apps/web`. Keep Vite at the same version in the root and in `apps/web`.
 
 ## Changes that go together
 

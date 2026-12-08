@@ -57,6 +57,45 @@ describe("structure validation", () => {
     ]);
   });
 
+  it("reports an integer version outside the safe range only as unsupported", () => {
+    for (const version of [2 ** 53, -(2 ** 53), 1e21]) {
+      expect(validateStructure(makeDocument({ version })).issues).toEqual([
+        {
+          severity: "error",
+          code: "unsupported-version",
+          path: ["version"],
+          version,
+          supported: [1],
+          message: `Unsupported version ${version}. Supported versions: 1.`,
+        },
+      ]);
+    }
+  });
+
+  it("takes a number too large for JSON.parse, which reads it as infinite, for no number", () => {
+    const result = validateStructure(
+      JSON.parse(`{
+        "format": "flowbraid",
+        "version": 1e400,
+        "nodes": [{ "id": "a", "type": "app", "name": "A", "position": { "x": 1e400, "y": -1e400 } }],
+        "edges": []
+      }`),
+    );
+    expect(result.issues).toEqual([
+      expect.objectContaining({ code: "invalid-type", path: ["version"], expected: "number" }),
+      expect.objectContaining({
+        code: "invalid-type",
+        path: ["nodes", 0, "position", "x"],
+        expected: "number",
+      }),
+      expect.objectContaining({
+        code: "invalid-type",
+        path: ["nodes", 0, "position", "y"],
+        expected: "number",
+      }),
+    ]);
+  });
+
   it("requires nodes and edges to be arrays", () => {
     const result = validateStructure(makeDocument({ nodes: {}, edges: "none" }));
     expect(result.issues).toEqual([
@@ -335,7 +374,7 @@ describe("structure validation", () => {
     );
   });
 
-  it('checks the metadata key "__proto__", which JSON keeps and zod skips, like any other', () => {
+  it('checks the metadata key "__proto__", which JSON keeps, like any other', () => {
     // JSON.parse keeps "__proto__" as an own property; an object literal would set the prototype.
     const metadata = () => JSON.parse('{ "team": "payments", "__proto__": 12 }');
     const result = validateStructure(
@@ -362,6 +401,20 @@ describe("structure validation", () => {
       valid: true,
       issues: [],
     });
+  });
+
+  it('reports the metadata key "__proto__" in its place among the other keys', () => {
+    const result = validateStructure(
+      makeDocument({ metadata: JSON.parse('{ "a": 1, "__proto__": 2, "b": 3 }'), nodes: [{}] }),
+    );
+    expect(result.issues.map(({ code, path }) => ({ code, path }))).toEqual([
+      { code: "invalid-type", path: ["metadata", "a"] },
+      { code: "invalid-type", path: ["metadata", "__proto__"] },
+      { code: "invalid-type", path: ["metadata", "b"] },
+      { code: "missing-property", path: ["nodes", 0, "id"] },
+      { code: "missing-property", path: ["nodes", 0, "type"] },
+      { code: "missing-property", path: ["nodes", 0, "name"] },
+    ]);
   });
 
   it("checks boundaries and the boundary a node names", () => {
@@ -490,6 +543,34 @@ describe("structure validation", () => {
     ]);
   });
 
+  it("reports a value of the wrong type once, whatever length it has", () => {
+    const result = validateStructure(
+      JSON.parse(`{
+        "format": "flowbraid",
+        "version": 1,
+        "nodes": [{ "id": [], "type": "app", "name": { "length": { "toString": 1 } } }],
+        "edges": [{ "id": "e", "from": "a", "to": "a", "type": "influence", "events": "" }]
+      }`),
+    );
+    expect(result.issues).toEqual([
+      expect.objectContaining({
+        code: "invalid-type",
+        path: ["nodes", 0, "id"],
+        expected: "string",
+      }),
+      expect.objectContaining({
+        code: "invalid-type",
+        path: ["nodes", 0, "name"],
+        expected: "string",
+      }),
+      expect.objectContaining({
+        code: "invalid-type",
+        path: ["edges", 0, "events"],
+        expected: "array",
+      }),
+    ]);
+  });
+
   it("keeps unknown properties and does not report them", () => {
     const input = makeDocument({
       owner: "team-commerce",
@@ -526,6 +607,68 @@ describe("structure validation", () => {
     expect(result.document).toBe(input);
     expect(JSON.stringify(result.document)).toBe(text);
     expect(validateDocument(input).document).toBe(input);
+  });
+
+  it("gives each structure issue its details and an English message", () => {
+    const result = validateStructure(
+      makeDocument({
+        format: "event-flow",
+        version: 1.5,
+        status: "draft",
+        metadata: { team: 1 },
+        nodes: [{ id: "", type: "app" }],
+        edges: [makeEdge("e", "a", "a", "influence", { events: [] })],
+      }),
+    );
+    expect(result.issues).toEqual([
+      {
+        severity: "error",
+        code: "invalid-value",
+        path: ["format"],
+        expected: ["flowbraid"],
+        message: 'Expected "flowbraid".',
+      },
+      {
+        severity: "error",
+        code: "invalid-type",
+        path: ["version"],
+        expected: "integer",
+        message: "Expected integer.",
+      },
+      {
+        severity: "error",
+        code: "invalid-value",
+        path: ["status"],
+        expected: ["planned", "applied"],
+        message: 'Expected "planned" or "applied".',
+      },
+      {
+        severity: "error",
+        code: "invalid-type",
+        path: ["metadata", "team"],
+        expected: "string | string[]",
+        message: "Expected string | string[].",
+      },
+      {
+        severity: "error",
+        code: "empty-value",
+        path: ["nodes", 0, "id"],
+        message: "Must not be empty.",
+      },
+      {
+        severity: "error",
+        code: "missing-property",
+        path: ["nodes", 0, "name"],
+        property: "name",
+        message: 'Missing required property "name".',
+      },
+      {
+        severity: "error",
+        code: "empty-value",
+        path: ["edges", 0, "events"],
+        message: "Must contain at least one item.",
+      },
+    ]);
   });
 
   it("reports all structure issues at once", () => {

@@ -1,5 +1,5 @@
 import {
-  documentSchema,
+  documentProperties,
   type EdgeType,
   edgeTypes,
   endpointPatterns,
@@ -171,7 +171,7 @@ export type DocumentChanges = Partial<
 >;
 
 /** The document's properties in the order the format lists them. */
-const documentOrder: readonly string[] = Object.keys(documentSchema.shape);
+const documentOrder: readonly string[] = documentProperties;
 
 /**
  * Changes the document's own properties: each one given is set, or removed when given as undefined.

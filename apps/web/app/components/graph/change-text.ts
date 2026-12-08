@@ -1,4 +1,4 @@
-import { type ChangeKind, edgeSchema, groupSchema, nodeSchema } from "flowbraid";
+import { type ChangeKind, edgeProperties, groupProperties, nodeProperties } from "flowbraid";
 import type { ElementRef } from "./canvas-model";
 
 /**
@@ -40,10 +40,10 @@ export const propertyLabels: ReadonlyMap<string, (typeof labelEntries)[number][1
 
 /** The properties the format defines for each kind of element. */
 const formatProperties: Record<ElementRef["kind"], ReadonlySet<string>> = {
-  node: new Set(Object.keys(nodeSchema.shape)),
-  edge: new Set(Object.keys(edgeSchema.shape)),
-  boundary: new Set(Object.keys(groupSchema.shape)),
-  cluster: new Set(Object.keys(groupSchema.shape)),
+  node: new Set(nodeProperties),
+  edge: new Set(edgeProperties),
+  boundary: new Set(groupProperties),
+  cluster: new Set(groupProperties),
 };
 
 /**

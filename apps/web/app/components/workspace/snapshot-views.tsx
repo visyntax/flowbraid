@@ -11,11 +11,11 @@ import {
   groupsOf,
   joinsGroup,
   type Link,
-  linkSchema,
+  linkProperties,
   nodeTypes,
   type PropertyChange,
   type Snippet,
-  snippetSchema,
+  snippetProperties,
 } from "flowbraid";
 import { useEffect, useMemo, useRef } from "react";
 import { useTranslation } from "react-i18next";
@@ -425,8 +425,8 @@ const shapes: Record<Owner, ReadonlyMap<string, Shape>> = {
 // The properties the format defines for a snippet and a link. A list with an item that has any
 // other shows as JSON, which the readable form would leave out.
 const itemProperties = new Map<Shape, readonly string[]>([
-  ["snippets", Object.keys(snippetSchema.shape)],
-  ["links", Object.keys(linkSchema.shape)],
+  ["snippets", snippetProperties],
+  ["links", linkProperties],
 ]);
 
 function hasOtherProperties(list: unknown, known: readonly string[]): boolean {
