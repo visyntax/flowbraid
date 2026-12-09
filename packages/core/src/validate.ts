@@ -1,18 +1,27 @@
-import type { z } from "zod";
 import {
   carriesEvents,
-  documentSchema,
+  documentFormat,
+  documentProperties,
+  documentStatuses,
+  edgeProperties,
+  edgeTypes,
   endpointPatterns,
   type FlowDocument,
   type GroupKind,
   groupCollections,
   groupKinds,
+  groupProperties,
   groupsOf,
   isMetadataValue,
   isPaletteColor,
   joinsGroup,
+  linkProperties,
   type NodeType,
+  nodeProperties,
+  nodeTypes,
   paletteColors,
+  positionProperties,
+  snippetProperties,
   supportedVersions,
 } from "./document";
 import type { IssuePath, ValidationIssue } from "./issues";
@@ -35,86 +44,212 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-function valueAt(value: unknown, path: IssuePath): unknown {
-  let current: unknown = value;
-  for (const segment of path) {
-    if (Array.isArray(current) && typeof segment === "number") {
-      current = (current as unknown[])[segment];
-    } else if (isRecord(current) && typeof segment === "string") {
-      current = current[segment];
-    } else {
-      return undefined;
-    }
-  }
-  return current;
+/** Checks the value at `path`, which is undefined where a property is absent, and adds its issues. */
+type Check = (value: unknown, path: IssuePath, issues: ValidationIssue[]) => void;
+
+function invalidType(path: IssuePath, expected: string): ValidationIssue {
+  return {
+    severity: "error",
+    code: "invalid-type",
+    path,
+    expected,
+    message: `Expected ${expected}.`,
+  };
 }
 
-const expectedNames: Record<string, string> = { int: "integer", record: "object" };
-
-/** What a metadata value must be. It is the format's only union, so the only `invalid_union`. */
-const metadataValue = "string | string[]";
-
-function fromZodIssue(issue: z.core.$ZodIssue, input: unknown): ValidationIssue {
-  const path = issue.path.filter(
-    (segment): segment is string | number => typeof segment !== "symbol",
-  );
+/** Adds `issue` for a value a check refuses, or a missing property when the property is absent. */
+function refuse(
+  value: unknown,
+  path: IssuePath,
+  issues: ValidationIssue[],
+  issue: ValidationIssue,
+): void {
   const property = path[path.length - 1];
-  if (
-    (issue.code === "invalid_type" || issue.code === "invalid_value") &&
-    typeof property === "string" &&
-    valueAt(input, path) === undefined
-  ) {
-    return {
-      severity: "error",
-      code: "missing-property",
-      path,
-      property,
-      message: `Missing required property "${property}".`,
-    };
+  if (value !== undefined || typeof property !== "string") {
+    issues.push(issue);
+    return;
   }
-  switch (issue.code) {
-    case "invalid_type": {
-      const expected = expectedNames[issue.expected] ?? issue.expected;
-      return {
-        severity: "error",
-        code: "invalid-type",
-        path,
-        expected,
-        message: `Expected ${expected}.`,
-      };
-    }
-    case "invalid_union":
-      return {
-        severity: "error",
-        code: "invalid-type",
-        path,
-        expected: metadataValue,
-        message: `Expected ${metadataValue}.`,
-      };
-    case "invalid_value": {
-      const expected = issue.values.filter(
-        (value): value is string | number => typeof value === "string" || typeof value === "number",
-      );
-      return {
-        severity: "error",
-        code: "invalid-value",
-        path,
-        expected,
-        message: `Expected ${expected.map((value) => JSON.stringify(value)).join(" or ")}.`,
-      };
-    }
-    case "too_small":
-      return {
-        severity: "error",
-        code: "empty-value",
-        path,
-        message:
-          issue.origin === "array" ? "Must contain at least one item." : "Must not be empty.",
-      };
-    default:
-      return { severity: "error", code: "invalid", path, message: issue.message };
-  }
+  issues.push({
+    severity: "error",
+    code: "missing-property",
+    path,
+    property,
+    message: `Missing required property "${property}".`,
+  });
 }
+
+/** A value of the type `expected` names, which `accepts` tells. */
+function ofType(expected: string, accepts: (value: unknown) => boolean): Check {
+  return (value, path, issues) => {
+    if (!accepts(value)) refuse(value, path, issues, invalidType(path, expected));
+  };
+}
+
+const string = ofType("string", (value) => typeof value === "string");
+const boolean = ofType("boolean", (value) => typeof value === "boolean");
+const number = ofType("number", (value) => typeof value === "number" && Number.isFinite(value));
+
+/** A whole number. Whether it is a version this package reads is checked after the structure. */
+const integer: Check = (value, path, issues) => {
+  number(value, path, issues);
+  if (typeof value === "number" && Number.isFinite(value) && !Number.isInteger(value)) {
+    issues.push(invalidType(path, "integer"));
+  }
+};
+
+/** One of `values`. */
+function oneOf(values: readonly string[]): Check {
+  return (value, path, issues) => {
+    if (typeof value === "string" && values.includes(value)) return;
+    refuse(value, path, issues, {
+      severity: "error",
+      code: "invalid-value",
+      path,
+      expected: values,
+      message: `Expected ${values.map((expected) => JSON.stringify(expected)).join(" or ")}.`,
+    });
+  };
+}
+
+/** `check`, for a property that may be absent. */
+function optional(check: Check): Check {
+  return (value, path, issues) => {
+    if (value !== undefined) check(value, path, issues);
+  };
+}
+
+function emptyValue(path: IssuePath, message: string): ValidationIssue {
+  return { severity: "error", code: "empty-value", path, message };
+}
+
+/** A string with at least one character. */
+const nonEmptyString: Check = (value, path, issues) => {
+  if (typeof value !== "string") refuse(value, path, issues, invalidType(path, "string"));
+  else if (value.length === 0) issues.push(emptyValue(path, "Must not be empty."));
+};
+
+/** A list whose items each pass `item`. */
+function listOf(item: Check): Check {
+  return (value, path, issues) => {
+    if (!Array.isArray(value)) {
+      refuse(value, path, issues, invalidType(path, "array"));
+      return;
+    }
+    for (const [index, entry] of value.entries()) item(entry, [...path, index], issues);
+  };
+}
+
+/** A list with at least one item, each passing `item`. */
+function nonEmptyListOf(item: Check): Check {
+  const list = listOf(item);
+  return (value, path, issues) => {
+    list(value, path, issues);
+    if (Array.isArray(value) && value.length === 0) {
+      issues.push(emptyValue(path, "Must contain at least one item."));
+    }
+  };
+}
+
+/**
+ * An object whose properties pass their checks, taken in the order of `properties`. Properties the
+ * format does not define pass as they are.
+ */
+function object<Property extends string>(
+  properties: readonly Property[],
+  checks: Record<Property, Check>,
+): Check {
+  return (value, path, issues) => {
+    if (!isRecord(value)) {
+      refuse(value, path, issues, invalidType(path, "object"));
+      return;
+    }
+    for (const property of properties) {
+      checks[property](value[property], [...path, property], issues);
+    }
+  };
+}
+
+/**
+ * Metadata: an object whose values are strings or lists of strings, checked in its key order. The
+ * key "__proto__", which JSON.parse keeps as an own property, is a key like any other.
+ */
+const metadata: Check = (value, path, issues) => {
+  if (!isRecord(value)) {
+    refuse(value, path, issues, invalidType(path, "object"));
+    return;
+  }
+  for (const [key, entry] of Object.entries(value)) {
+    if (!isMetadataValue(entry)) issues.push(invalidType([...path, key], "string | string[]"));
+  }
+};
+
+const snippet = object(snippetProperties, {
+  title: optional(string),
+  language: optional(string),
+  code: nonEmptyString,
+});
+
+const link = object(linkProperties, { title: optional(string), url: nonEmptyString });
+
+const position = object(positionProperties, { x: number, y: number });
+
+/** The properties nodes and edges share. */
+const common = {
+  description: optional(string),
+  notes: optional(string),
+  snippets: optional(listOf(snippet)),
+  links: optional(listOf(link)),
+  tags: optional(listOf(string)),
+  metadata: optional(metadata),
+};
+
+const node = object(nodeProperties, {
+  id: nonEmptyString,
+  type: oneOf(nodeTypes),
+  name: nonEmptyString,
+  platform: optional(string),
+  external: optional(boolean),
+  boundary: optional(string),
+  cluster: optional(string),
+  position: optional(position),
+  ...common,
+});
+
+const edge = object(edgeProperties, {
+  id: nonEmptyString,
+  from: nonEmptyString,
+  to: nonEmptyString,
+  type: oneOf(edgeTypes),
+  label: optional(string),
+  events: optional(nonEmptyListOf(nonEmptyString)),
+  ...common,
+});
+
+const group = object(groupProperties, {
+  id: nonEmptyString,
+  name: nonEmptyString,
+  description: optional(string),
+  tags: optional(listOf(string)),
+  metadata: optional(metadata),
+  color: optional(string),
+});
+
+const flowDocument = object(documentProperties, {
+  format: oneOf([documentFormat]),
+  version: integer,
+  name: optional(string),
+  description: optional(string),
+  environment: optional(string),
+  asOf: optional(string),
+  status: optional(oneOf(documentStatuses)),
+  notes: optional(string),
+  links: optional(listOf(link)),
+  metadata: optional(metadata),
+  nodes: listOf(node),
+  edges: listOf(edge),
+  boundaries: optional(listOf(group)),
+  clusters: optional(listOf(group)),
+});
 
 function checkVersion(version: unknown): ValidationIssue[] {
   if (typeof version !== "number" || !Number.isInteger(version)) return [];
@@ -157,56 +292,22 @@ function findDuplicateIds(list: unknown, kind: keyof typeof collections): Valida
 }
 
 /**
- * The metadata key "__proto__", which zod's record skips while JSON.parse keeps it as an own
- * property: its value, in the document's metadata and in each node's, edge's, boundary's and
- * cluster's, gets the check every other metadata value gets. Malformed lists are reported already.
+ * Structure validation: property presence, types, allowed values and unique ids. Every value that
+ * fails is reported: first as the document is walked, each object's properties in the format's
+ * order and each list's items and metadata's keys in their own, then the version and duplicate ids.
+ * A valid input is returned itself, with its property order.
  */
-function checkProtoMetadata(value: Record<string, unknown>): ValidationIssue[] {
-  const holders: { metadata: unknown; path: IssuePath }[] = [
-    { metadata: value.metadata, path: ["metadata"] },
-  ];
-  for (const collection of Object.values(collections)) {
-    const list = value[collection];
-    if (!Array.isArray(list)) continue;
-    for (const [index, item] of list.entries()) {
-      if (!isRecord(item)) continue;
-      holders.push({ metadata: item.metadata, path: [collection, index, "metadata"] });
-    }
-  }
-  return holders.flatMap(({ metadata, path }): ValidationIssue[] => {
-    if (!isRecord(metadata) || !Object.hasOwn(metadata, "__proto__")) return [];
-    if (isMetadataValue(Object.getOwnPropertyDescriptor(metadata, "__proto__")?.value)) return [];
-    return [
-      {
-        severity: "error",
-        code: "invalid-type",
-        path: [...path, "__proto__"],
-        expected: metadataValue,
-        message: `Expected ${metadataValue}.`,
-      },
-    ];
-  });
-}
-
-/** Structure validation: property presence, types, allowed values and unique ids. */
 export function validateStructure(value: unknown): StructureResult {
   const issues: ValidationIssue[] = [];
-  const parsed = documentSchema.safeParse(value);
-  if (!parsed.success) {
-    for (const issue of parsed.error.issues) issues.push(fromZodIssue(issue, value));
-  }
+  flowDocument(value, [], issues);
   if (isRecord(value)) {
     issues.push(...checkVersion(value.version));
     issues.push(...findDuplicateIds(value.nodes, "node"));
     issues.push(...findDuplicateIds(value.edges, "edge"));
     issues.push(...findDuplicateIds(value.boundaries, "boundary"));
     issues.push(...findDuplicateIds(value.clusters, "cluster"));
-    issues.push(...checkProtoMetadata(value));
   }
-  // The schema transforms no value, so a valid input is the document as it is. Unlike zod's copy,
-  // which lists properties in schema order with unknown ones last, it keeps their order.
-  const valid = parsed.success && issues.length === 0;
-  return { document: valid ? (value as FlowDocument) : undefined, issues };
+  return { document: issues.length === 0 ? (value as FlowDocument) : undefined, issues };
 }
 
 /** The ids of the document's groups of `kind`. */

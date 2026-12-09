@@ -17,7 +17,6 @@ export type ValidationIssue =
   | (Issue<"invalid-type", "error"> & { expected: string })
   | (Issue<"invalid-value", "error"> & { expected: readonly (string | number)[] })
   | Issue<"empty-value", "error">
-  | Issue<"invalid", "error">
   | (Issue<"unsupported-version", "error"> & { version: number; supported: readonly number[] })
   | (Issue<"duplicate-id", "error"> & { kind: "node" | "edge" | GroupKind; id: string })
   // Reference errors

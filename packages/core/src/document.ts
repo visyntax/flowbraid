@@ -1,5 +1,3 @@
-import { z } from "zod";
-
 export const documentFormat = "flowbraid";
 export const supportedVersions: readonly number[] = [1];
 export const currentVersion = 1;
@@ -108,106 +106,162 @@ export const recommendedStorePlatforms = [
   "elasticsearch",
 ] as const;
 
-const requiredString = z.string().min(1);
+// Each kind of object below has its type and the list of the properties the format defines for it,
+// in the format's order: the structure check walks the list, comparison and document edits follow
+// its order, and the web app tells the format's properties from others by it. An object may also
+// hold properties the format does not define, which its type admits as unknown, and a type test
+// checks that each list names exactly the properties of its type.
 
-export const snippetSchema = z.looseObject({
-  title: z.string().optional(),
-  language: z.string().optional(),
-  code: requiredString,
-});
-
-export const linkSchema = z.looseObject({
-  title: z.string().optional(),
-  url: requiredString,
-});
-
-export const positionSchema = z.looseObject({
-  x: z.number(),
-  y: z.number(),
-});
-
-/** A metadata value: a string or a list of strings. */
-const metadataValueSchema = z.union([z.string(), z.array(z.string())]);
-
-/** Information the format does not define, under free keys: each value a string or a list of them. */
-export const metadataSchema = z.record(z.string(), metadataValueSchema);
-
-const commonProperties = {
-  description: z.string().optional(),
-  notes: z.string().optional(),
-  snippets: z.array(snippetSchema).optional(),
-  links: z.array(linkSchema).optional(),
-  tags: z.array(z.string()).optional(),
-  metadata: metadataSchema.optional(),
+export type Snippet = {
+  title?: string | undefined;
+  language?: string | undefined;
+  code: string;
+  [property: string]: unknown;
 };
 
-export const nodeSchema = z.looseObject({
-  id: requiredString,
-  type: z.enum(nodeTypes),
-  name: requiredString,
-  platform: z.string().optional(),
-  external: z.boolean().optional(),
-  /**
-   * The id of the boundary the node belongs to. Only applications and data stores belong to one.
-   */
-  boundary: z.string().optional(),
-  /** The id of the cluster the node belongs to. Only channels belong to one. */
-  cluster: z.string().optional(),
-  position: positionSchema.optional(),
-  ...commonProperties,
-});
+export const snippetProperties = ["title", "language", "code"] as const;
 
-export const edgeSchema = z.looseObject({
-  id: requiredString,
-  from: requiredString,
-  to: requiredString,
-  type: z.enum(edgeTypes),
-  label: z.string().optional(),
-  events: z.array(requiredString).min(1).optional(),
-  ...commonProperties,
-});
+export type Link = {
+  title?: string | undefined;
+  url: string;
+  [property: string]: unknown;
+};
+
+export const linkProperties = ["title", "url"] as const;
+
+export type Position = {
+  x: number;
+  y: number;
+  [property: string]: unknown;
+};
+
+export const positionProperties = ["x", "y"] as const;
+
+/** Information the format does not define, under free keys: each value a string or a list of them. */
+export type Metadata = Record<string, string | string[]>;
+
+export type FlowNode = {
+  id: string;
+  type: NodeType;
+  name: string;
+  platform?: string | undefined;
+  external?: boolean | undefined;
+  /** The id of the boundary the node belongs to. Only applications and data stores belong to one. */
+  boundary?: string | undefined;
+  /** The id of the cluster the node belongs to. Only channels belong to one. */
+  cluster?: string | undefined;
+  position?: Position | undefined;
+  description?: string | undefined;
+  notes?: string | undefined;
+  snippets?: Snippet[] | undefined;
+  links?: Link[] | undefined;
+  tags?: string[] | undefined;
+  metadata?: Metadata | undefined;
+  [property: string]: unknown;
+};
+
+export const nodeProperties = [
+  "id",
+  "type",
+  "name",
+  "platform",
+  "external",
+  "boundary",
+  "cluster",
+  "position",
+  "description",
+  "notes",
+  "snippets",
+  "links",
+  "tags",
+  "metadata",
+] as const;
+
+export type FlowEdge = {
+  id: string;
+  from: string;
+  to: string;
+  type: EdgeType;
+  label?: string | undefined;
+  /** The event types the edge carries: at least one, none of them empty. */
+  events?: string[] | undefined;
+  description?: string | undefined;
+  notes?: string | undefined;
+  snippets?: Snippet[] | undefined;
+  links?: Link[] | undefined;
+  tags?: string[] | undefined;
+  metadata?: Metadata | undefined;
+  [property: string]: unknown;
+};
+
+export const edgeProperties = [
+  "id",
+  "from",
+  "to",
+  "type",
+  "label",
+  "events",
+  "description",
+  "notes",
+  "snippets",
+  "links",
+  "tags",
+  "metadata",
+] as const;
 
 /**
  * A boundary or a cluster: nodes the reader tells apart from the rest. Its members name it in the
  * property named after its kind; `color` is presentation and does not change the meaning.
  */
-export const groupSchema = z.looseObject({
-  id: requiredString,
-  name: requiredString,
-  description: z.string().optional(),
-  tags: z.array(z.string()).optional(),
-  metadata: metadataSchema.optional(),
-  color: z.string().optional(),
-});
+export type FlowGroup = {
+  id: string;
+  name: string;
+  description?: string | undefined;
+  tags?: string[] | undefined;
+  metadata?: Metadata | undefined;
+  color?: string | undefined;
+  [property: string]: unknown;
+};
 
-export const documentSchema = z.looseObject({
-  format: z.literal(documentFormat),
-  version: z.int(),
-  name: z.string().optional(),
-  description: z.string().optional(),
+export const groupProperties = ["id", "name", "description", "tags", "metadata", "color"] as const;
+
+export type FlowDocument = {
+  format: typeof documentFormat;
+  version: number;
+  name?: string | undefined;
+  description?: string | undefined;
   /** The environment the document describes, such as production. */
-  environment: z.string().optional(),
+  environment?: string | undefined;
   /** The point in time the document describes, such as a date or a version; free text. */
-  asOf: z.string().optional(),
+  asOf?: string | undefined;
   /** Whether the document draws a plan or the system as it is; see `documentStatuses`. */
-  status: z.enum(documentStatuses).optional(),
-  notes: z.string().optional(),
-  links: z.array(linkSchema).optional(),
-  metadata: metadataSchema.optional(),
-  nodes: z.array(nodeSchema),
-  edges: z.array(edgeSchema),
-  boundaries: z.array(groupSchema).optional(),
-  clusters: z.array(groupSchema).optional(),
-});
+  status?: DocumentStatus | undefined;
+  notes?: string | undefined;
+  links?: Link[] | undefined;
+  metadata?: Metadata | undefined;
+  nodes: FlowNode[];
+  edges: FlowEdge[];
+  boundaries?: FlowGroup[] | undefined;
+  clusters?: FlowGroup[] | undefined;
+  [property: string]: unknown;
+};
 
-export type Snippet = z.infer<typeof snippetSchema>;
-export type Link = z.infer<typeof linkSchema>;
-export type Position = z.infer<typeof positionSchema>;
-export type Metadata = z.infer<typeof metadataSchema>;
-export type FlowNode = z.infer<typeof nodeSchema>;
-export type FlowEdge = z.infer<typeof edgeSchema>;
-export type FlowGroup = z.infer<typeof groupSchema>;
-export type FlowDocument = z.infer<typeof documentSchema>;
+export const documentProperties = [
+  "format",
+  "version",
+  "name",
+  "description",
+  "environment",
+  "asOf",
+  "status",
+  "notes",
+  "links",
+  "metadata",
+  "nodes",
+  "edges",
+  "boundaries",
+  "clusters",
+] as const;
 
 export function isChannelType(type: NodeType): type is ChannelType {
   return type === "topic" || type === "queue";
@@ -219,12 +273,14 @@ export function carriesEvents(type: EdgeType): boolean {
 }
 
 /**
- * Whether `value` is a metadata value: a string or a list of strings. `metadataSchema` checks every
- * key but "__proto__", which zod's record skips while JSON.parse keeps it as an own property;
- * validation and the metadata field check that key's value, or every value, with this.
+ * Whether `value` is a metadata value: a string or a list of strings. The structure check and the
+ * metadata field check every value with it.
  */
 export function isMetadataValue(value: unknown): value is string | string[] {
-  return metadataValueSchema.safeParse(value).success;
+  return (
+    typeof value === "string" ||
+    (Array.isArray(value) && value.every((item) => typeof item === "string"))
+  );
 }
 
 export function isPaletteColor(value: unknown): value is PaletteColor {

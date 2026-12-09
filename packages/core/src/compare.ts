@@ -1,14 +1,14 @@
 import {
   defaultDocumentStatus,
-  documentSchema,
-  edgeSchema,
+  documentProperties,
+  edgeProperties,
   type FlowDocument,
   type FlowEdge,
   type FlowGroup,
   type FlowNode,
-  groupSchema,
+  groupProperties,
   groupsOf,
-  nodeSchema,
+  nodeProperties,
 } from "./document";
 
 /**
@@ -77,28 +77,28 @@ type Rules = {
 // Maps and sets rather than plain objects: a property may be named "__proto__", which looking it
 // up in a plain object would take for the object's prototype.
 const documentRules: Rules = {
-  order: Object.keys(documentSchema.shape),
+  order: documentProperties,
   skip: new Set(["nodes", "edges", "boundaries", "clusters"]),
   defaults: new Map<string, unknown>([["status", defaultDocumentStatus]]),
   sets: new Set(),
 };
 
 const nodeRules: Rules = {
-  order: Object.keys(nodeSchema.shape),
+  order: nodeProperties,
   skip: new Set(["id", "position"]),
   defaults: new Map<string, unknown>([["external", false]]),
   sets: new Set(["tags"]),
 };
 
 const edgeRules: Rules = {
-  order: Object.keys(edgeSchema.shape),
+  order: edgeProperties,
   skip: new Set(["id"]),
   defaults: new Map(),
   sets: new Set(["tags", "events"]),
 };
 
 const groupRules: Rules = {
-  order: Object.keys(groupSchema.shape),
+  order: groupProperties,
   skip: new Set(["id", "color"]),
   defaults: new Map(),
   sets: new Set(["tags"]),
