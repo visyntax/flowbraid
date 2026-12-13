@@ -225,7 +225,8 @@ The web app's presentation is in `apps/web/app`:
 
 ### Canvas peek
 
-- Timing, content and placement are in [The peek](./design-guide.md#the-peek), [Where the peek sits](./design-guide.md#where-the-peek-sits) and [What the peek shows](./design-guide.md#what-the-peek-shows). The canvas keeps the highlight target apart from the peek target, since hovering a line only highlights.
+- Timing, content and placement are in [The peek](./design-guide.md#the-peek), [Where the peek sits](./design-guide.md#where-the-peek-sits) and [What the peek shows](./design-guide.md#what-the-peek-shows). The canvas keeps the highlight target apart from the peek target, since hovering a line only highlights and Escape closes only the peek.
+- For the peek, the canvas takes Escape from `document`'s keydown, because hovering leaves focus where it was, mostly outside the graph. It neither consumes the key nor skips one that the drawer or a slot's list has consumed, so an open peek closes together with whatever else the key does.
 - A node's peek is placed from its position in the React Flow store. A relationship's peek, for hover and keyboard focus alike, finds the chip by `data-edge-id` on the current canvas and the label group as its closest `data-edge-group`; a boundary's peek finds the tab by `data-boundary-id` and has no group. Their screen boxes are read when the peek opens and converted to canvas coordinates, and `peek-placement.ts` avoids the whole label group first, then only the chip.
 - The peek observes size changes of its own card, the chip and the label group and places itself again, so it follows translation and font loading.
 

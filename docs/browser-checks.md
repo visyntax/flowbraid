@@ -102,6 +102,8 @@ On the pages with the shared header, that is every page that uses the shared fra
 - Graph display, dragging, wheel and pinch zoom (there are no zoom buttons), and the keyboard
 - The peek on hovering a node or a label chip, highlighting only on hovering a line, and the peek and its pending timer cleared when moving between a line and its chip
 - The peek and neighbor highlighting on keyboard focus
+- Escape closing a peek opened by keyboard focus and, with the pointer still, one opened by hovering while focus is on the page body, a document in the list, a dock button or the canvas area after a click on an empty spot; a peek waiting to open staying closed; and, with focus outside the graph, the highlight staying until the pointer leaves
+- Escape closing an open peek together with the document panel, the list drawer, a slot's list or a dialog, and no peek appearing under the pointer when it drops a tool
 - Dimming and panel switching on click selection, and opening the panel with a double click and Enter
 
 ### Boundaries
