@@ -346,6 +346,18 @@ function InteractiveGraph({
     [clearTimers, leaveLater],
   );
   useEffect(() => clearTimers, [clearTimers]);
+  // Escape closes the peek, or keeps a waiting one from opening, wherever focus is on the page,
+  // since hovering leaves focus where it was. Only the peek goes: the highlight stays until the
+  // pointer or focus leaves, so the timer that ends it once the pointer has left keeps running.
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      window.clearTimeout(timers.current.show);
+      setPeek(null);
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   // Every edit also records where the canvas places the nodes that have no position, in the same
   // undo step, so the automatic layout cannot rearrange the canvas afterwards. An edit that changes
@@ -536,7 +548,6 @@ function InteractiveGraph({
     }
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        clearHover();
         // React Flow ends a focused node's or edge's selection on Escape. Escape on the selected
         // tab or chip ends it here, and focus stays on the button.
         const own = ownTargetAt(event.target);
