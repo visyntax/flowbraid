@@ -197,7 +197,7 @@ function ToolButton({
  * A slot holding variants of one tool, like a drawing toolbar's shape tools: it shows the variant
  * chosen last, whose button uses it, and its ▾ lists them all. Choosing one from the list makes it
  * the shown one and uses it. The list opens above the dock in the top layer, where the canvas box
- * cannot clip it. Escape closes only the list and gives focus back to the ▾; a click elsewhere or
+ * cannot clip it. Escape closes the list and gives focus back to the ▾; a click elsewhere or
  * a window that changes size closes it too.
  */
 function ToolSlot<T extends string>({
