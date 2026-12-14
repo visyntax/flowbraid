@@ -31,7 +31,8 @@ On the pages with the shared header, that is every page that uses the shared fra
 - The scrollbar starts below the actual header, and the header stays at the top while the content scrolls.
 - A freshly opened page scrolls with Space, PageDown and the arrow keys. From the initial screen and after following a header link, Ctrl+Home and Ctrl+End reach the start and the end of the content, and other Ctrl combinations are not intercepted.
 - After scrolling the guide, going home, reloading and going Back restores the reading position.
-- The header takes two lines below a 480px viewport.
+- The header takes two lines below a 480px viewport, and with a default font of 20 and 24px its links wrap instead of being cut off.
+- The GitHub mark opens the repository in a new tab.
 
 ### The guide
 

@@ -18,6 +18,7 @@ const en = {
   openWorkspace: "Open the workspace",
   readGuide: "Read the guide",
   primaryNavigation: "Site",
+  githubRepository: "Flowbraid on GitHub",
   guide: "Guide",
   workspace: "Workspace",
   workspaceDescription:
@@ -454,6 +455,7 @@ const ko = {
   openWorkspace: "작업 공간 열기",
   readGuide: "안내 읽기",
   primaryNavigation: "주요 메뉴",
+  githubRepository: "Flowbraid GitHub 저장소",
   guide: "안내",
   workspace: "작업 공간",
   workspaceDescription: "이 브라우저에 저장된 내 Flowbraid 문서를 캔버스와 코드로 읽고 편집합니다.",

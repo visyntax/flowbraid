@@ -44,6 +44,13 @@
 .header-link[aria-current="page"] {
   font-weight: 600;
 }
+/* A glyph in place of the text: at least a 44px square. GitHub asks for its mark in black or white,
+   so its color is not a token. */
+.repository-link {
+  min-width: 44px;
+  padding-inline: 0.625rem;
+  color: #000;
+}
 .language-switch {
   padding-left: 0.75rem;
   border-left: 1px solid var(--border-hairline);
@@ -54,17 +61,21 @@
   border-left: 0;
 }
 
-@media (width < 640px) {
-  .app-header {
-    padding-inline: 1rem;
-  }
+/* Closer links keep the header on one line down to 640px, the workspace's narrowest window. */
+@media (width < 864px) {
   .header-link {
     padding-inline: 0.625rem;
   }
 }
+@media (width < 640px) {
+  .app-header {
+    padding-inline: 1rem;
+  }
+}
 
-/* Below 480px the language switch joins the wordmark's row and the page links take the second row,
-   so the header always has two rows. Tab order stays wordmark, page links, language. */
+/* Below 480px the language switch joins the wordmark's row and the other links take the second row,
+   so the header has two rows; with enlarged text, links that do not fit the row wrap under it. Tab
+   order stays wordmark, page links, repository, language. */
 @media (width < 480px) {
   .app-header-tools {
     display: contents;
@@ -78,6 +89,7 @@
   .header-links:not(.language-switch) {
     order: 2;
     flex-basis: 100%;
+    flex-wrap: wrap;
     justify-content: flex-end;
   }
 }

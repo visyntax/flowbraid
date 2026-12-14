@@ -16,9 +16,10 @@ import { fileURLToPath } from "node:url";
 // screens' one. In every page and in the fallback for unknown paths, the script that opens the
 // remembered language is the first script in <head> and comes before the stylesheets. The build
 // also holds the files for models, which the build copies from apps/web/public.
+const repositoryHref = "https://github.com/visyntax/flowbraid";
 const headerHrefs = {
-  en: ["/app", "/samples", "/guide"],
-  ko: ["/ko/app", "/ko/samples", "/ko/guide"],
+  en: ["/app", "/samples", "/guide", repositoryHref],
+  ko: ["/ko/app", "/ko/samples", "/ko/guide", repositoryHref],
 };
 const developmentOnly = ["Peek check 1", "Peek check 2"];
 const modelFiles = ["llms.txt", "flowbraid-format.md"];

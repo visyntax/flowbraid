@@ -126,7 +126,7 @@ The files that models read are in `apps/web/public`. Vite copies them into the b
 
 ### Built HTML
 
-Every prerendered page except the share page has the header's workspace, samples and guide links and the language links. Without JavaScript, each page holds the following.
+Every prerendered page except the share page has the header's workspace, samples, guide and repository links and the language links. Without JavaScript, each page holds the following.
 
 - Home: the introduction, the workspace and samples links, the canvas figure (cards, chips, a boundary and lines), a card for each public sample (the name, the node and relationship counts, the planned badge, the thumbnail and a `/samples#<id>` link), and the guide link. The figure and the thumbnails are HTML and SVG with coordinates computed at render time, so they are the same without scripts.
 - Samples: the sample list, and the first sample's title, environment, as of, description, notes, links and metadata, its text summary and the translated UI text. The build does not know the address's `#`, so it is always the first sample.
@@ -578,7 +578,7 @@ The pages in `app/routes` are registered in `pages` in `app/routing/manifest.ts`
 - `PageFrame` owns the skip link, the shared header and the content scroll area that holds the page's `main`. The header's height and the placement of the scroll area follow the [design guide](./design-guide.md#page-layout). On the share page, which goes into other sites' iframes, there is no shared header: the content area fills the whole screen, and the page draws its own one-line bar.
 - `data-page` on `<html>` is the current page id (`none` if there is none). The stylesheet uses it to reserve the scrollbar area of `html` on the workspace and samples pages without scripts.
 - Without scripts the whole document scrolls, with the header in the normal flow, which keeps keyboard navigation, anchor jumps and reading to the end working. Printing uses the same document-flow rules, so the long guide text prints across several pages ([design guide](./design-guide.md#the-page-frame-and-the-header)).
-- The shared header is `components/ui/app-header.tsx` ([design guide](./design-guide.md#the-page-frame-and-the-header)). The links' text keys equal the page ids, and the current page's link, or the wordmark on the home page, has `aria-current`.
+- The shared header is `components/ui/app-header.tsx` ([design guide](./design-guide.md#the-page-frame-and-the-header)). The page links' text keys equal the page ids, and the current page's link, or the wordmark on the home page, has `aria-current`.
 
 ### Scroll restoration and focus
 
