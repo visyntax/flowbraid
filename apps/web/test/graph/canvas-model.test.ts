@@ -217,6 +217,44 @@ describe("clusters", () => {
 });
 
 describe("autoLayout", () => {
+  function expectDistinctPositions(edges: FlowDocument["edges"]) {
+    const ids = ["orders", "payments", "settlement"];
+    const doc = makeDocument(
+      ids.map((id) => ({ id, type: "app", name: id })),
+      edges,
+    );
+    const positions = autoLayout(doc, "horizontal");
+    expect(new Set(positions.keys())).toEqual(new Set(ids));
+    const coordinates = new Set<string>();
+    for (const { x, y } of positions.values()) {
+      expect(Number.isFinite(x)).toBe(true);
+      expect(Number.isFinite(y)).toBe(true);
+      coordinates.add(`${x},${y}`);
+    }
+    expect(coordinates.size).toBe(ids.length);
+  }
+
+  it.each([3, 4, 5])("places every node with %i parallel requests", (count) => {
+    expectDistinctPositions([
+      ...Array.from({ length: count }, (_, index) => ({
+        id: `call-${index}`,
+        from: "orders",
+        to: "payments",
+        type: "request" as const,
+      })),
+      { id: "report", from: "settlement", to: "payments", type: "request" },
+    ]);
+  });
+
+  it("places every node with parallel requests in both directions", () => {
+    expectDistinctPositions([
+      { id: "approve", from: "orders", to: "payments", type: "request" },
+      { id: "cancel", from: "orders", to: "payments", type: "request" },
+      { id: "notify", from: "payments", to: "orders", type: "request" },
+      { id: "settle", from: "orders", to: "settlement", type: "request" },
+    ]);
+  });
+
   it("places nodes whose ids collide with Object.prototype names", () => {
     const ids = ["constructor", "toString", "__proto__", "hasOwnProperty", "valueOf"];
     const doc = makeDocument(
