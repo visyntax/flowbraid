@@ -164,8 +164,8 @@ export function autoLayout(
   });
   graph.setDefaultEdgeLabel(() => ({}));
 
-  // graphlib keeps node ids as plain object keys, so document ids such as "constructor" or
-  // "__proto__" would collide with Object.prototype. Dagre only ever sees positional ids.
+  // Use array indices to keep the layout stable when only the document's ids change.
+  // With document ids, graphlib can visit "2" before "10" even if "10" comes first in the array.
   const internalIds = new Map(doc.nodes.map((node, index) => [node.id, `n${index}`]));
   for (const internalId of internalIds.values()) {
     graph.setNode(internalId, { width: NODE_WIDTH, height: NODE_HEIGHT });
